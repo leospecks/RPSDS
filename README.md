@@ -65,6 +65,26 @@ Counts (unemployed, active population, employment, GDP, population) are summed a
 | `data/region_units.csv` | Units, their member codes and names, for both modes | yes |
 | `reports/harmonisation.md` | Linked code groups, mode comparison, validation checks | yes |
 
+Step 3: build the target and features (about 15 seconds):
+
+```
+python -m rpsds.features                 # uses the "current" panel (today's regions)
+python -m rpsds.features --mode stable   # robustness check with merged, constant territories
+```
+
+One row per region and origin year t. The forecast is made after the LFS results for year t are published, so LFS and population features use year t and regional accounts (GDP, sector employment) use year t-1.
+
+- Main target `y_rel`: change in the unemployment rate from t to t+1 minus the change in the region's country (pp). Missing for one-region countries.
+- Classification target `y_top10`: region is in the top 10% of `y_rel` in that year.
+- About 40 raw features: unemployment level and dynamics, youth and long-term unemployment, education of the unemployed, activity rate, demographics, sector shares, GDP per head and growth relative to the country, neighbour averages. No scaling or imputation: that happens inside the cross-validation folds.
+- Rows for the latest year have no target yet and are kept for a live risk ranking.
+
+| Path | Content | In git? |
+|---|---|---|
+| `data/processed/features_<mode>.csv.gz` | Targets and features | no |
+| `data/region_neighbours_<mode>.csv` | Pairs of neighbouring regions (within 1 km) | yes |
+| `reports/features.md` | Feature dictionary, coverage, target summary, checks | yes |
+
 ## Building the presentation
 
 ```
