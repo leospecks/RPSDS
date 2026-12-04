@@ -1,0 +1,647 @@
+mode,unit,country,kind,name,members,area_km2
+stable,AT11,AT,unchanged,Burgenland,AT11,3965.4
+stable,AT12,AT,unchanged,Niederösterreich,AT12,19196.5
+stable,AT13,AT,unchanged,Wien,AT13,414.1
+stable,AT21,AT,unchanged,Kärnten,AT21,9543.2
+stable,AT22,AT,unchanged,Steiermark,AT22,16413.7
+stable,AT31,AT,unchanged,Oberösterreich,AT31,11984.4
+stable,AT32,AT,unchanged,Salzburg,AT32,7155.9
+stable,AT33,AT,unchanged,Tirol,AT33,12651.1
+stable,AT34,AT,unchanged,Vorarlberg,AT34,2619.0
+stable,BE10,BE,unchanged,Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest,BE10,161.8
+stable,BE21,BE,unchanged,Prov. Antwerpen,BE21,2871.8
+stable,BE22,BE,unchanged,Prov. Limburg (BE),BE22,2426.6
+stable,BE23,BE,unchanged,Prov. Oost-Vlaanderen,BE23,3007.6
+stable,BE24,BE,unchanged,Prov. Vlaams-Brabant,BE24,2119.5
+stable,BE25,BE,unchanged,Prov. West-Vlaanderen,BE25,3170.7
+stable,BE31,BE,unchanged,Prov. Brabant wallon,BE31,1097.3
+stable,BE32,BE,unchanged,Prov. Hainaut,BE32,3812.8
+stable,BE33,BE,unchanged,Prov. Liège,BE33,3853.6
+stable,BE34,BE,unchanged,Prov. Luxembourg (BE),BE34,4461.9
+stable,BE35,BE,unchanged,Prov. Namur,BE35,3677.5
+stable,BG31,BG,unchanged,Severozapaden,BG31,19061.2
+stable,BG32,BG,unchanged,Severen tsentralen,BG32,14818.3
+stable,BG33,BG,unchanged,Severoiztochen,BG33,14648.0
+stable,BG34,BG,unchanged,Yugoiztochen,BG34,19800.0
+stable,BG41,BG,unchanged,Yugozapaden,BG41,20300.1
+stable,BG42,BG,unchanged,Yuzhen tsentralen,BG42,22369.7
+stable,CH01,CH,unchanged,Région lémanique,CH01,8717.7
+stable,CH02,CH,unchanged,Espace Mittelland,CH02,10061.1
+stable,CH03,CH,unchanged,Nordwestschweiz,CH03,1957.6
+stable,CH04,CH,unchanged,Zürich,CH04,1728.8
+stable,CH05,CH,unchanged,Ostschweiz,CH05,11526.5
+stable,CH06,CH,unchanged,Zentralschweiz,CH06,4483.5
+stable,CH07,CH,unchanged,Ticino,CH07,2812.0
+stable,CY00,CY,unchanged,Kýpros,CY00,9258.6
+stable,CZ01,CZ,unchanged,Praha,CZ01,496.6
+stable,CZ02,CZ,unchanged,Střední Čechy,CZ02,10931.4
+stable,CZ03,CZ,unchanged,Jihozápad,CZ03,17709.3
+stable,CZ04,CZ,unchanged,Severozápad,CZ04,8650.1
+stable,CZ05,CZ,unchanged,Severovýchod,CZ05,12439.8
+stable,CZ06,CZ,unchanged,Jihovýchod,CZ06,13982.2
+stable,CZ07,CZ,unchanged,Střední Morava,CZ07,9233.5
+stable,CZ08,CZ,unchanged,Moravskoslezsko,CZ08,5429.7
+stable,DE11,DE,unchanged,Stuttgart,DE11,10554.2
+stable,DE12,DE,unchanged,Karlsruhe,DE12,6920.5
+stable,DE13,DE,unchanged,Freiburg,DE13,9400.2
+stable,DE14,DE,unchanged,Tübingen,DE14,9135.9
+stable,DE21,DE,unchanged,Oberbayern,DE21,17532.0
+stable,DE22,DE,unchanged,Niederbayern,DE22,10325.4
+stable,DE23,DE,unchanged,Oberpfalz,DE23,9688.0
+stable,DE24,DE,unchanged,Oberfranken,DE24,7231.2
+stable,DE25,DE,unchanged,Mittelfranken,DE25,7246.2
+stable,DE26,DE,unchanged,Unterfranken,DE26,8529.4
+stable,DE27,DE,unchanged,Schwaben,DE27,10031.0
+stable,DE30,DE,unchanged,Berlin,DE30,893.1
+stable,DE40,DE,unchanged,Brandenburg,DE40,29651.1
+stable,DE50,DE,unchanged,Bremen,DE50,402.7
+stable,DE60,DE,unchanged,Hamburg,DE60,743.4
+stable,DE71,DE,unchanged,Darmstadt,DE71,7443.9
+stable,DE72,DE,unchanged,Gießen,DE72,5381.6
+stable,DE73,DE,unchanged,Kassel,DE73,8290.6
+stable,DE80,DE,unchanged,Mecklenburg-Vorpommern,DE80,23086.3
+stable,DE91,DE,unchanged,Braunschweig,DE91,8121.8
+stable,DE92,DE,unchanged,Hannover,DE92,9064.2
+stable,DE93,DE,unchanged,Lüneburg,DE93,15477.2
+stable,DE94,DE,unchanged,Weser-Ems,DE94,14992.6
+stable,DEA1,DE,unchanged,Düsseldorf,DEA1,5292.1
+stable,DEA2,DE,unchanged,Köln,DEA2,7366.2
+stable,DEA3,DE,unchanged,Münster,DEA3,6918.4
+stable,DEA4,DE,unchanged,Detmold,DEA4,6525.0
+stable,DEA5,DE,unchanged,Arnsberg,DEA5,8014.7
+stable,DEB1,DE,unchanged,Koblenz,DEB1,8073.1
+stable,DEB2,DE,unchanged,Trier,DEB2,4928.5
+stable,DEB3,DE,unchanged,Rheinhessen-Pfalz,DEB3,6850.7
+stable,DEC0,DE,unchanged,Saarland,DEC0,2572.3
+stable,DED2,DE,unchanged,Dresden,DED2,7946.1
+stable,DED4,DE,unchanged,Chemnitz,DED4,6525.4
+stable,DED5,DE,unchanged,Leipzig,DED5,3977.8
+stable,DEE0,DE,unchanged,Sachsen-Anhalt,DEE0,20555.0
+stable,DEF0,DE,unchanged,Schleswig-Holstein,DEF0,15617.9
+stable,DEG0,DE,unchanged,Thüringen,DEG0,16201.0
+stable,DK01,DK,unchanged,Hovedstaden,DK01,2577.3
+stable,DK02,DK,unchanged,Sjælland,DK02,7328.7
+stable,DK03,DK,unchanged,Syddanmark,DK03,12168.9
+stable,DK04,DK,unchanged,Midtjylland,DK04,13175.4
+stable,DK05,DK,unchanged,Nordjylland,DK05,7946.8
+stable,EE00,EE,unchanged,Eesti,EE00,45341.4
+stable,EL30,EL,unchanged,Attiki,EL30,3817.1
+stable,EL41,EL,unchanged,Voreio Aigaio,EL41,3849.7
+stable,EL42,EL,unchanged,Notio Aigaio,EL42,5296.0
+stable,EL43,EL,unchanged,Kriti,EL43,8350.6
+stable,EL51,EL,unchanged,"Anatoliki Makedonia, Thraki",EL51,14190.1
+stable,EL52,EL,unchanged,Kentriki Makedonia,EL52,18842.8
+stable,EL53,EL,unchanged,Dytiki Makedonia,EL53,9461.9
+stable,EL54,EL,unchanged,Ipeiros,EL54,9149.4
+stable,EL61,EL,unchanged,Thessalia,EL61,14051.8
+stable,EL62,EL,unchanged,Ionia Nisia,EL62,2295.4
+stable,EL63,EL,unchanged,Dytiki Elláda,EL63,11316.2
+stable,EL64,EL,unchanged,Sterea Elláda,EL64,15564.4
+stable,EL65,EL,unchanged,Peloponnisos,EL65,15510.3
+stable,ES11,ES,unchanged,Galicia,ES11,29572.8
+stable,ES12,ES,unchanged,Principado de Asturias,ES12,10603.9
+stable,ES13,ES,unchanged,Cantabria,ES13,5323.5
+stable,ES21,ES,unchanged,País Vasco,ES21,7230.7
+stable,ES22,ES,unchanged,Comunidad Foral de Navarra,ES22,10390.7
+stable,ES23,ES,unchanged,La Rioja,ES23,5046.8
+stable,ES24,ES,unchanged,Aragón,ES24,47718.5
+stable,ES30,ES,unchanged,Comunidad de Madrid,ES30,8030.4
+stable,ES41,ES,unchanged,Castilla y León,ES41,94220.3
+stable,ES42,ES,unchanged,Castilla-La Mancha,ES42,79454.2
+stable,ES43,ES,unchanged,Extremadura,ES43,41631.5
+stable,ES51,ES,unchanged,Cataluña,ES51,32112.6
+stable,ES52,ES,unchanged,Comunitat Valenciana,ES52,23264.0
+stable,ES53,ES,unchanged,Illes Balears,ES53,4991.8
+stable,ES61,ES,unchanged,Andalucía,ES61,87612.3
+stable,ES62,ES,unchanged,Región de Murcia,ES62,11316.1
+stable,ES63,ES,unchanged,Ciudad de Ceuta,ES63,20.0
+stable,ES64,ES,unchanged,Ciudad de Melilla,ES64,13.5
+stable,ES70,ES,unchanged,Canarias,ES70,7448.4
+stable,FI19,FI,unchanged,Länsi-Suomi,FI19,64691.8
+stable,FI1B,FI,unchanged,Helsinki-Uusimaa,FI1B,9521.3
+stable,FI1C,FI,unchanged,Etelä-Suomi,FI1C,35197.2
+stable,FI1D,FI,unchanged,Pohjois- ja Itä-Suomi,FI1D,227101.3
+stable,FI20,FI,unchanged,Åland,FI20,1462.1
+stable,FR10,FR,unchanged,Ile de France,FR10,12069.6
+stable,FRB0,FR,unchanged,Centre — Val de Loire,FRB0,39531.8
+stable,FRC1,FR,unchanged,Bourgogne,FRC1,31753.1
+stable,FRC2,FR,unchanged,Franche-Comté,FRC2,16305.6
+stable,FRD1,FR,unchanged,Basse-Normandie,FRD1,17748.4
+stable,FRD2,FR,unchanged,Haute-Normandie,FRD2,12326.2
+stable,FRE1,FR,unchanged,Nord-Pas de Calais,FRE1,12439.4
+stable,FRE2,FR,unchanged,Picardie,FRE2,19493.4
+stable,FRF1,FR,unchanged,Alsace,FRF1,8330.6
+stable,FRF2,FR,unchanged,Champagne-Ardenne,FRF2,25726.1
+stable,FRF3,FR,unchanged,Lorraine,FRF3,23669.8
+stable,FRG0,FR,unchanged,Pays de la Loire,FRG0,32338.7
+stable,FRH0,FR,unchanged,Bretagne,FRH0,27415.9
+stable,FRI1,FR,unchanged,Aquitaine,FRI1,41724.2
+stable,FRI2,FR,unchanged,Limousin,FRI2,17055.7
+stable,FRI3,FR,unchanged,Poitou-Charentes,FRI3,25928.4
+stable,FRJ1,FR,unchanged,Languedoc-Roussillon,FRJ1,27766.5
+stable,FRJ2,FR,unchanged,Midi-Pyrénées,FRJ2,45604.1
+stable,FRK1,FR,unchanged,Auvergne,FRK1,26170.4
+stable,FRK2,FR,unchanged,Rhône-Alpes,FRK2,44962.1
+stable,FRL0,FR,unchanged,Provence-Alpes-Côte d’Azur,FRL0,31845.2
+stable,FRM0,FR,unchanged,Corse,FRM0,8729.7
+stable,FRY1,FR,unchanged,Guadeloupe,FRY1,1684.1
+stable,FRY2,FR,unchanged,Martinique,FRY2,1108.0
+stable,FRY3,FR,unchanged,Guyane,FRY3,83757.2
+stable,FRY4,FR,unchanged,La Réunion,FRY4,2505.6
+stable,FRY5,FR,unchanged,Mayotte,FRY5,368.4
+stable,HR02+HR05+HR06,HR,merged,Panonska Hrvatska + Grad Zagreb + Sjeverna Hrvatska,HR02+HR04+HR05+HR06,31904.6
+stable,HR03,HR,unchanged,Jadranska Hrvatska,HR03,24630.0
+stable,HU11+HU12,HU,merged,Budapest + Pest,HU10+HU11+HU12,6923.9
+stable,HU21,HU,unchanged,Közép-Dunántúl,HU21,11086.2
+stable,HU22,HU,unchanged,Nyugat-Dunántúl,HU22,11328.1
+stable,HU23,HU,unchanged,Dél-Dunántúl,HU23,14196.0
+stable,HU31,HU,unchanged,Észak-Magyarország,HU31,13428.3
+stable,HU32,HU,unchanged,Észak-Alföld,HU32,17722.5
+stable,HU33,HU,unchanged,Dél-Alföld,HU33,18335.4
+stable,IE04+IE05+IE06,IE,merged,Northern and Western + Southern + Eastern and Midland,IE01+IE02+IE04+IE05+IE06,70319.2
+stable,IS00,IS,unchanged,Ísland,IS00,102700.7
+stable,ITC1,IT,unchanged,Piemonte,ITC1,25398.3
+stable,ITC2,IT,unchanged,Valle d’Aosta/Vallée d’Aoste,ITC2,3260.6
+stable,ITC3,IT,unchanged,Liguria,ITC3,5418.2
+stable,ITC4,IT,unchanged,Lombardia,ITC4,23879.6
+stable,ITF1,IT,unchanged,Abruzzo,ITF1,10799.6
+stable,ITF2,IT,unchanged,Molise,ITF2,4442.9
+stable,ITF3,IT,unchanged,Campania,ITF3,13603.2
+stable,ITF4,IT,unchanged,Puglia,ITF4,19365.3
+stable,ITF5,IT,unchanged,Basilicata,ITF5,9989.3
+stable,ITF6,IT,unchanged,Calabria,ITF6,15087.0
+stable,ITG1,IT,unchanged,Sicilia,ITG1,25728.0
+stable,ITG2,IT,unchanged,Sardegna,ITG2,24112.4
+stable,ITH1,IT,unchanged,Provincia Autonoma di Bolzano/Bozen,ITH1,7397.9
+stable,ITH2,IT,unchanged,Provincia Autonoma di Trento,ITH2,6206.9
+stable,ITH3,IT,unchanged,Veneto,ITH3,17691.3
+stable,ITH4,IT,unchanged,Friuli-Venezia Giulia,ITH4,7767.5
+stable,ITH5,IT,unchanged,Emilia-Romagna,ITH5,22510.4
+stable,ITI1,IT,unchanged,Toscana,ITI1,22989.7
+stable,ITI2,IT,unchanged,Umbria,ITI2,8454.8
+stable,ITI3,IT,unchanged,Marche,ITI3,9329.5
+stable,ITI4,IT,unchanged,Lazio,ITI4,17213.7
+stable,LT01+LT02,LT,merged,Sostinės regionas + Vidurio ir vakarų Lietuvos regionas,LT00+LT01+LT02,64953.1
+stable,LU00,LU,unchanged,Luxembourg,LU00,2595.6
+stable,LV00,LV,unchanged,Latvija,LV00,64592.3
+stable,ME00,ME,unchanged,Crna Gora,ME00,13877.5
+stable,MK00,MK,unchanged,Severna Makedonija,MK00,25436.4
+stable,MT00,MT,unchanged,Malta,MT00,313.8
+stable,NL11,NL,unchanged,Groningen,NL11,2401.9
+stable,NL12,NL,unchanged,Friesland (NL),NL12,4011.7
+stable,NL13,NL,unchanged,Drenthe,NL13,2678.0
+stable,NL21,NL,unchanged,Overijssel,NL21,3421.8
+stable,NL22,NL,unchanged,Gelderland,NL22,5136.2
+stable,NL23,NL,unchanged,Flevoland,NL23,2411.9
+stable,NL32,NL,unchanged,Noord-Holland,NL32,3411.3
+stable,NL34,NL,unchanged,Zeeland,NL34,1931.5
+stable,NL35,NL,renamed,Utrecht,NL31+NL35,1561.8
+stable,NL36,NL,renamed,Zuid-Holland,NL33+NL36,3136.5
+stable,NL41,NL,unchanged,Noord-Brabant,NL41,5084.5
+stable,NL42,NL,unchanged,Limburg (NL),NL42,2211.8
+stable,NO02,NO,unchanged,Innlandet,NO02,52071.6
+stable,NO06,NO,unchanged,Trøndelag,NO06,42117.9
+stable,NO07,NO,unchanged,Nord-Norge,NO07,112712.3
+stable,NO08+NO09+NO0A,NO,merged,Oslo og Viken + Agder og Sør-Østlandet + Vestlandet,NO01+NO03+NO04+NO05+NO08+NO09+NO0A,117970.2
+stable,PL21,PL,unchanged,Małopolskie,PL21,15184.8
+stable,PL22,PL,unchanged,Śląskie,PL22,12334.7
+stable,PL41,PL,unchanged,Wielkopolskie,PL41,29826.4
+stable,PL42,PL,unchanged,Zachodniopomorskie,PL42,22451.6
+stable,PL43,PL,unchanged,Lubuskie,PL43,13988.8
+stable,PL51,PL,unchanged,Dolnośląskie,PL51,19947.6
+stable,PL52,PL,unchanged,Opolskie,PL52,9412.7
+stable,PL61,PL,unchanged,Kujawsko-pomorskie,PL61,17971.9
+stable,PL62,PL,unchanged,Warmińsko-mazurskie,PL62,24012.6
+stable,PL63,PL,unchanged,Pomorskie,PL63,18177.0
+stable,PL71,PL,unchanged,Łódzkie,PL71,18220.0
+stable,PL72,PL,unchanged,Świętokrzyskie,PL72,11709.1
+stable,PL81,PL,unchanged,Lubelskie,PL81,25123.8
+stable,PL82,PL,unchanged,Podkarpackie,PL82,17846.6
+stable,PL84,PL,unchanged,Podlaskie,PL84,20186.8
+stable,PL91,PL,unchanged,Warszawski stołeczny,PL91,6102.9
+stable,PL92,PL,unchanged,Mazowiecki regionalny,PL92,29454.1
+stable,PT11,PT,unchanged,Norte,PT11,21286.4
+stable,PT15,PT,unchanged,Algarve,PT15,4968.4
+stable,PT19+PT1C+PT1D,PT,merged,Centro (PT) + Alentejo + Oeste e Vale do Tejo,PT16+PT18+PT19+PT1C+PT1D,59703.4
+stable,PT1A+PT1B,PT,merged,Grande Lisboa + Península de Setúbal,PT17+PT1A+PT1B,2864.9
+stable,PT20,PT,unchanged,Região Autónoma dos Açores,PT20,2322.8
+stable,PT30,PT,unchanged,Região Autónoma da Madeira,PT30,800.0
+stable,RO11,RO,unchanged,Nord-Vest,RO11,34151.8
+stable,RO12,RO,unchanged,Centru,RO12,34111.3
+stable,RO21,RO,unchanged,Nord-Est,RO21,36850.9
+stable,RO22,RO,unchanged,Sud-Est,RO22,35742.9
+stable,RO31,RO,unchanged,Sud-Muntenia,RO31,34463.9
+stable,RO32,RO,unchanged,Bucureşti-Ilfov,RO32,1803.9
+stable,RO41,RO,unchanged,Sud-Vest Oltenia,RO41,29209.9
+stable,RO42,RO,unchanged,Vest,RO42,32033.9
+stable,RS11,RS,unchanged,Beogradski region,RS11,3234.1
+stable,RS12,RS,unchanged,Region Vojvodine,RS12,21501.4
+stable,RS21,RS,unchanged,Region Sumadije i Zapadne Srbije,RS21,26493.2
+stable,RS22,RS,unchanged,Region Juzne i Istocne Srbije,RS22,26252.1
+stable,SE11,SE,unchanged,Stockholm,SE11,7057.7
+stable,SE12,SE,unchanged,Östra Mellansverige,SE12,43296.8
+stable,SE21,SE,unchanged,Småland med öarna,SE21,35985.8
+stable,SE22,SE,unchanged,Sydsverige,SE22,14398.7
+stable,SE23,SE,unchanged,Västsverige,SE23,34579.5
+stable,SE31,SE,unchanged,Norra Mellansverige,SE31,72011.2
+stable,SE32,SE,unchanged,Mellersta Norrland,SE32,77160.6
+stable,SE33,SE,unchanged,Övre Norrland,SE33,165148.7
+stable,SI03,SI,renamed,Vzhodna Slovenija,SI01+SI03,12431.2
+stable,SI04,SI,renamed,Zahodna Slovenija,SI02+SI04,7842.4
+stable,SK01,SK,unchanged,Bratislavský kraj,SK01,2051.9
+stable,SK02,SK,unchanged,Západné Slovensko,SK02,14989.4
+stable,SK03,SK,unchanged,Stredné Slovensko,SK03,16259.7
+stable,SK04,SK,unchanged,Východné Slovensko,SK04,15721.1
+stable,TR10,TR,unchanged,İstanbul,TR10,5463.1
+stable,TR21,TR,unchanged,"Tekirdağ, Edirne, Kırklareli",TR21,18793.1
+stable,TR22,TR,unchanged,"Balıkesir, Çanakkale",TR22,24393.3
+stable,TR31,TR,unchanged,İzmir,TR31,11991.7
+stable,TR32,TR,unchanged,"Aydın, Denizli, Muğla",TR32,32506.7
+stable,TR33,TR,unchanged,"Manisa, Afyonkarahisar, Kütahya, Uşak",TR33,44438.4
+stable,TR41,TR,unchanged,"Bursa, Eskişehir, Bilecik",TR41,29049.1
+stable,TR42,TR,unchanged,"Kocaeli, Sakarya, Düzce, Bolu, Yalova",TR42,19831.1
+stable,TR51,TR,unchanged,Ankara,TR51,25655.9
+stable,TR52,TR,unchanged,"Konya, Karaman",TR52,49480.0
+stable,TR61,TR,unchanged,"Antalya, Isparta, Burdur",TR61,36559.6
+stable,TR62,TR,unchanged,"Adana, Mersin",TR62,29738.1
+stable,TR63,TR,unchanged,"Hatay, Kahramanmaraş, Osmaniye",TR63,23155.1
+stable,TR71,TR,unchanged,"Kırıkkale, Aksaray, Niğde, Nevşehir, Kırşehir",TR71,31911.5
+stable,TR72,TR,unchanged,"Kayseri, Sivas, Yozgat",TR72,58906.8
+stable,TR81,TR,unchanged,"Zonguldak, Karabük, Bartın",TR81,9802.1
+stable,TR82,TR,unchanged,"Kastamonu, Çankırı, Sinop",TR82,26378.9
+stable,TR83,TR,unchanged,"Samsun, Tokat, Çorum, Amasya",TR83,38002.0
+stable,TR90,TR,unchanged,"Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane",TR90,35358.1
+stable,TRA1,TR,unchanged,"Erzurum, Erzincan, Bayburt",TRA1,40365.7
+stable,TRA2,TR,unchanged,"Ağrı, Kars, Iğdır, Ardahan",TRA2,29992.6
+stable,TRB1,TR,unchanged,"Malatya, Elazığ, Bingöl, Tunceli",TRB1,37411.0
+stable,TRB2,TR,unchanged,"Van, Muş, Bitlis, Hakkari",TRB2,44746.5
+stable,TRC1,TR,unchanged,"Gaziantep, Adıyaman, Kilis",TRC1,15514.9
+stable,TRC2,TR,unchanged,"Şanlıurfa, Diyarbakır",TRC2,34121.4
+stable,TRC3,TR,unchanged,"Mardin, Batman, Şırnak, Siirt",TRC3,26050.0
+stable,UKC1,UK,unchanged,Tees Valley and Durham (NUTS 2021),UKC1,3030.7
+stable,UKC2,UK,unchanged,Northumberland and Tyne and Wear (NUTS 2021),UKC2,5576.2
+stable,UKD1,UK,unchanged,Cumbria (NUTS 2021),UKD1,6830.3
+stable,UKD3,UK,unchanged,Greater Manchester (NUTS 2021),UKD3,1277.4
+stable,UKD4,UK,unchanged,Lancashire (NUTS 2021),UKD4,3081.9
+stable,UKD6,UK,unchanged,Cheshire (NUTS 2021),UKD6,2266.9
+stable,UKD7,UK,unchanged,Merseyside (NUTS 2021),UKD7,723.8
+stable,UKE1,UK,unchanged,East Yorkshire and Northern Lincolnshire (NUTS 2021),UKE1,3523.6
+stable,UKE2,UK,unchanged,North Yorkshire (NUTS 2021),UKE2,8321.0
+stable,UKE3,UK,unchanged,South Yorkshire (NUTS 2021),UKE3,1553.7
+stable,UKE4,UK,unchanged,West Yorkshire (NUTS 2021),UKE4,2031.4
+stable,UKF1,UK,unchanged,Derbyshire and Nottinghamshire (NUTS 2021),UKF1,4793.4
+stable,UKF2,UK,unchanged,"Leicestershire, Rutland and Northamptonshire (NUTS 2021)",UKF2,4920.2
+stable,UKF3,UK,unchanged,Lincolnshire (NUTS 2021),UKF3,5927.4
+stable,UKG1,UK,unchanged,"Herefordshire, Worcestershire and Warwickshire (NUTS 2021)",UKG1,5902.1
+stable,UKG2,UK,unchanged,Shropshire and Staffordshire (NUTS 2021),UKG2,6209.0
+stable,UKG3,UK,unchanged,West Midlands (NUTS 2021),UKG3,902.2
+stable,UKH1,UK,unchanged,East Anglia (NUTS 2021),UKH1,12592.1
+stable,UKH2,UK,unchanged,Bedfordshire and Hertfordshire (NUTS 2021),UKH2,2878.9
+stable,UKH3,UK,unchanged,Essex (NUTS 2021),UKH3,3680.7
+stable,UKI3+UKI4,UK,merged,Inner London - West (NUTS 2021) + Inner London - East (NUTS 2021),UKI1+UKI3+UKI4,322.6
+stable,UKI5+UKI6+UKI7,UK,merged,Outer London - East and North East (NUTS 2021) + Outer London - South (NUTS 2021) + Outer London - West and North West (NUTS 2021),UKI2+UKI5+UKI6+UKI7,1267.6
+stable,UKJ1,UK,unchanged,"Berkshire, Buckinghamshire and Oxfordshire (NUTS 2021)",UKJ1,5748.7
+stable,UKJ2,UK,unchanged,"Surrey, East and West Sussex (NUTS 2021)",UKJ2,5462.9
+stable,UKJ3,UK,unchanged,Hampshire and Isle of Wight (NUTS 2021),UKJ3,4156.0
+stable,UKJ4,UK,unchanged,Kent (NUTS 2021),UKJ4,3738.5
+stable,UKK1,UK,unchanged,"Gloucestershire, Wiltshire and Bristol/Bath area (NUTS 2021)",UKK1,7481.4
+stable,UKK2,UK,unchanged,Dorset and Somerset (NUTS 2021),UKK2,6124.5
+stable,UKK3,UK,unchanged,Cornwall and Isles of Scilly (NUTS 2021),UKK3,3578.8
+stable,UKK4,UK,unchanged,Devon (NUTS 2021),UKK4,6723.4
+stable,UKL1,UK,unchanged,West Wales and The Valleys (NUTS 2021),UKL1,13162.6
+stable,UKL2,UK,unchanged,East Wales (NUTS 2021),UKL2,7658.5
+stable,UKM5,UK,unchanged,North Eastern Scotland (NUTS 2021),UKM5,6515.9
+stable,UKM6,UK,unchanged,Highlands and Islands (NUTS 2021),UKM6,41152.6
+stable,UKM7+UKM8+UKM9,UK,merged,Eastern Scotland (NUTS 2021) + West Central Scotland (NUTS 2021) + Southern Scotland (NUTS 2021),UKM2+UKM3+UKM7+UKM8+UKM9,31339.3
+stable,UKN0,UK,unchanged,Northern Ireland (UK) (NUTS 2021),UKN0,14157.4
+current,AT11,AT,unchanged,Burgenland,AT11,3965.4
+current,AT12,AT,unchanged,Niederösterreich,AT12,19196.5
+current,AT13,AT,unchanged,Wien,AT13,414.1
+current,AT21,AT,unchanged,Kärnten,AT21,9543.2
+current,AT22,AT,unchanged,Steiermark,AT22,16413.7
+current,AT31,AT,unchanged,Oberösterreich,AT31,11984.4
+current,AT32,AT,unchanged,Salzburg,AT32,7155.9
+current,AT33,AT,unchanged,Tirol,AT33,12651.1
+current,AT34,AT,unchanged,Vorarlberg,AT34,2619.0
+current,BE10,BE,unchanged,Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest,BE10,161.8
+current,BE21,BE,unchanged,Prov. Antwerpen,BE21,2871.8
+current,BE22,BE,unchanged,Prov. Limburg (BE),BE22,2426.6
+current,BE23,BE,unchanged,Prov. Oost-Vlaanderen,BE23,3007.6
+current,BE24,BE,unchanged,Prov. Vlaams-Brabant,BE24,2119.5
+current,BE25,BE,unchanged,Prov. West-Vlaanderen,BE25,3170.7
+current,BE31,BE,unchanged,Prov. Brabant wallon,BE31,1097.3
+current,BE32,BE,unchanged,Prov. Hainaut,BE32,3812.8
+current,BE33,BE,unchanged,Prov. Liège,BE33,3853.6
+current,BE34,BE,unchanged,Prov. Luxembourg (BE),BE34,4461.9
+current,BE35,BE,unchanged,Prov. Namur,BE35,3677.5
+current,BG31,BG,unchanged,Severozapaden,BG31,19061.2
+current,BG32,BG,unchanged,Severen tsentralen,BG32,14818.3
+current,BG33,BG,unchanged,Severoiztochen,BG33,14648.0
+current,BG34,BG,unchanged,Yugoiztochen,BG34,19800.0
+current,BG41,BG,unchanged,Yugozapaden,BG41,20300.1
+current,BG42,BG,unchanged,Yuzhen tsentralen,BG42,22369.7
+current,CH01,CH,unchanged,Région lémanique,CH01,8717.7
+current,CH02,CH,unchanged,Espace Mittelland,CH02,10061.1
+current,CH03,CH,unchanged,Nordwestschweiz,CH03,1957.6
+current,CH04,CH,unchanged,Zürich,CH04,1728.8
+current,CH05,CH,unchanged,Ostschweiz,CH05,11526.5
+current,CH06,CH,unchanged,Zentralschweiz,CH06,4483.5
+current,CH07,CH,unchanged,Ticino,CH07,2812.0
+current,CY00,CY,unchanged,Kýpros,CY00,9258.6
+current,CZ01,CZ,unchanged,Praha,CZ01,496.6
+current,CZ02,CZ,unchanged,Střední Čechy,CZ02,10931.4
+current,CZ03,CZ,unchanged,Jihozápad,CZ03,17709.3
+current,CZ04,CZ,unchanged,Severozápad,CZ04,8650.1
+current,CZ05,CZ,unchanged,Severovýchod,CZ05,12439.8
+current,CZ06,CZ,unchanged,Jihovýchod,CZ06,13982.2
+current,CZ07,CZ,unchanged,Střední Morava,CZ07,9233.5
+current,CZ08,CZ,unchanged,Moravskoslezsko,CZ08,5429.7
+current,DE11,DE,unchanged,Stuttgart,DE11,10554.2
+current,DE12,DE,unchanged,Karlsruhe,DE12,6920.5
+current,DE13,DE,unchanged,Freiburg,DE13,9400.2
+current,DE14,DE,unchanged,Tübingen,DE14,9135.9
+current,DE21,DE,unchanged,Oberbayern,DE21,17532.0
+current,DE22,DE,unchanged,Niederbayern,DE22,10325.4
+current,DE23,DE,unchanged,Oberpfalz,DE23,9688.0
+current,DE24,DE,unchanged,Oberfranken,DE24,7231.2
+current,DE25,DE,unchanged,Mittelfranken,DE25,7246.2
+current,DE26,DE,unchanged,Unterfranken,DE26,8529.4
+current,DE27,DE,unchanged,Schwaben,DE27,10031.0
+current,DE30,DE,unchanged,Berlin,DE30,893.1
+current,DE40,DE,unchanged,Brandenburg,DE40,29651.1
+current,DE50,DE,unchanged,Bremen,DE50,402.7
+current,DE60,DE,unchanged,Hamburg,DE60,743.4
+current,DE71,DE,unchanged,Darmstadt,DE71,7443.9
+current,DE72,DE,unchanged,Gießen,DE72,5381.6
+current,DE73,DE,unchanged,Kassel,DE73,8290.6
+current,DE80,DE,unchanged,Mecklenburg-Vorpommern,DE80,23086.3
+current,DE91,DE,unchanged,Braunschweig,DE91,8121.8
+current,DE92,DE,unchanged,Hannover,DE92,9064.2
+current,DE93,DE,unchanged,Lüneburg,DE93,15477.2
+current,DE94,DE,unchanged,Weser-Ems,DE94,14992.6
+current,DEA1,DE,unchanged,Düsseldorf,DEA1,5292.1
+current,DEA2,DE,unchanged,Köln,DEA2,7366.2
+current,DEA3,DE,unchanged,Münster,DEA3,6918.4
+current,DEA4,DE,unchanged,Detmold,DEA4,6525.0
+current,DEA5,DE,unchanged,Arnsberg,DEA5,8014.7
+current,DEB1,DE,unchanged,Koblenz,DEB1,8073.1
+current,DEB2,DE,unchanged,Trier,DEB2,4928.5
+current,DEB3,DE,unchanged,Rheinhessen-Pfalz,DEB3,6850.7
+current,DEC0,DE,unchanged,Saarland,DEC0,2572.3
+current,DED2,DE,unchanged,Dresden,DED2,7946.1
+current,DED4,DE,unchanged,Chemnitz,DED4,6525.4
+current,DED5,DE,unchanged,Leipzig,DED5,3977.8
+current,DEE0,DE,unchanged,Sachsen-Anhalt,DEE0,20555.0
+current,DEF0,DE,unchanged,Schleswig-Holstein,DEF0,15617.9
+current,DEG0,DE,unchanged,Thüringen,DEG0,16201.0
+current,DK01,DK,unchanged,Hovedstaden,DK01,2577.3
+current,DK02,DK,unchanged,Sjælland,DK02,7328.7
+current,DK03,DK,unchanged,Syddanmark,DK03,12168.9
+current,DK04,DK,unchanged,Midtjylland,DK04,13175.4
+current,DK05,DK,unchanged,Nordjylland,DK05,7946.8
+current,EE00,EE,unchanged,Eesti,EE00,45341.4
+current,EL30,EL,unchanged,Attiki,EL30,3817.1
+current,EL41,EL,unchanged,Voreio Aigaio,EL41,3849.7
+current,EL42,EL,unchanged,Notio Aigaio,EL42,5296.0
+current,EL43,EL,unchanged,Kriti,EL43,8350.6
+current,EL51,EL,unchanged,"Anatoliki Makedonia, Thraki",EL51,14190.1
+current,EL52,EL,unchanged,Kentriki Makedonia,EL52,18842.8
+current,EL53,EL,unchanged,Dytiki Makedonia,EL53,9461.9
+current,EL54,EL,unchanged,Ipeiros,EL54,9149.4
+current,EL61,EL,unchanged,Thessalia,EL61,14051.8
+current,EL62,EL,unchanged,Ionia Nisia,EL62,2295.4
+current,EL63,EL,unchanged,Dytiki Elláda,EL63,11316.2
+current,EL64,EL,unchanged,Sterea Elláda,EL64,15564.4
+current,EL65,EL,unchanged,Peloponnisos,EL65,15510.3
+current,ES11,ES,unchanged,Galicia,ES11,29572.8
+current,ES12,ES,unchanged,Principado de Asturias,ES12,10603.9
+current,ES13,ES,unchanged,Cantabria,ES13,5323.5
+current,ES21,ES,unchanged,País Vasco,ES21,7230.7
+current,ES22,ES,unchanged,Comunidad Foral de Navarra,ES22,10390.7
+current,ES23,ES,unchanged,La Rioja,ES23,5046.8
+current,ES24,ES,unchanged,Aragón,ES24,47718.5
+current,ES30,ES,unchanged,Comunidad de Madrid,ES30,8030.4
+current,ES41,ES,unchanged,Castilla y León,ES41,94220.3
+current,ES42,ES,unchanged,Castilla-La Mancha,ES42,79454.2
+current,ES43,ES,unchanged,Extremadura,ES43,41631.5
+current,ES51,ES,unchanged,Cataluña,ES51,32112.6
+current,ES52,ES,unchanged,Comunitat Valenciana,ES52,23264.0
+current,ES53,ES,unchanged,Illes Balears,ES53,4991.8
+current,ES61,ES,unchanged,Andalucía,ES61,87612.3
+current,ES62,ES,unchanged,Región de Murcia,ES62,11316.1
+current,ES63,ES,unchanged,Ciudad de Ceuta,ES63,20.0
+current,ES64,ES,unchanged,Ciudad de Melilla,ES64,13.5
+current,ES70,ES,unchanged,Canarias,ES70,7448.4
+current,FI19,FI,unchanged,Länsi-Suomi,FI19,64691.8
+current,FI1B,FI,unchanged,Helsinki-Uusimaa,FI1B,9521.3
+current,FI1C,FI,unchanged,Etelä-Suomi,FI1C,35197.2
+current,FI1D,FI,unchanged,Pohjois- ja Itä-Suomi,FI1D,227101.3
+current,FI20,FI,unchanged,Åland,FI20,1462.1
+current,FR10,FR,unchanged,Ile de France,FR10,12069.6
+current,FRB0,FR,unchanged,Centre — Val de Loire,FRB0,39531.8
+current,FRC1,FR,unchanged,Bourgogne,FRC1,31753.1
+current,FRC2,FR,unchanged,Franche-Comté,FRC2,16305.6
+current,FRD1,FR,unchanged,Basse-Normandie,FRD1,17748.4
+current,FRD2,FR,unchanged,Haute-Normandie,FRD2,12326.2
+current,FRE1,FR,unchanged,Nord-Pas de Calais,FRE1,12439.4
+current,FRE2,FR,unchanged,Picardie,FRE2,19493.4
+current,FRF1,FR,unchanged,Alsace,FRF1,8330.6
+current,FRF2,FR,unchanged,Champagne-Ardenne,FRF2,25726.1
+current,FRF3,FR,unchanged,Lorraine,FRF3,23669.8
+current,FRG0,FR,unchanged,Pays de la Loire,FRG0,32338.7
+current,FRH0,FR,unchanged,Bretagne,FRH0,27415.9
+current,FRI1,FR,unchanged,Aquitaine,FRI1,41724.2
+current,FRI2,FR,unchanged,Limousin,FRI2,17055.7
+current,FRI3,FR,unchanged,Poitou-Charentes,FRI3,25928.4
+current,FRJ1,FR,unchanged,Languedoc-Roussillon,FRJ1,27766.5
+current,FRJ2,FR,unchanged,Midi-Pyrénées,FRJ2,45604.1
+current,FRK1,FR,unchanged,Auvergne,FRK1,26170.4
+current,FRK2,FR,unchanged,Rhône-Alpes,FRK2,44962.1
+current,FRL0,FR,unchanged,Provence-Alpes-Côte d’Azur,FRL0,31845.2
+current,FRM0,FR,unchanged,Corse,FRM0,8729.7
+current,FRY1,FR,unchanged,Guadeloupe,FRY1,1684.1
+current,FRY2,FR,unchanged,Martinique,FRY2,1108.0
+current,FRY3,FR,unchanged,Guyane,FRY3,83757.2
+current,FRY4,FR,unchanged,La Réunion,FRY4,2505.6
+current,FRY5,FR,unchanged,Mayotte,FRY5,368.4
+current,HR02,HR,current-split,Panonska Hrvatska,HR02,23204.7
+current,HR03,HR,unchanged,Jadranska Hrvatska,HR03,24630.0
+current,HR05,HR,current-split,Grad Zagreb,HR05,641.9
+current,HR06,HR,current-split,Sjeverna Hrvatska,HR06,8030.4
+current,HU11,HU,current-split,Budapest,HU11,526.1
+current,HU12,HU,current-split,Pest,HU12,6389.0
+current,HU21,HU,unchanged,Közép-Dunántúl,HU21,11086.2
+current,HU22,HU,unchanged,Nyugat-Dunántúl,HU22,11328.1
+current,HU23,HU,unchanged,Dél-Dunántúl,HU23,14196.0
+current,HU31,HU,unchanged,Észak-Magyarország,HU31,13428.3
+current,HU32,HU,unchanged,Észak-Alföld,HU32,17722.5
+current,HU33,HU,unchanged,Dél-Alföld,HU33,18335.4
+current,IE04,IE,current-split,Northern and Western,IE04,25796.1
+current,IE05,IE,current-split,Southern,IE05,29686.6
+current,IE06,IE,current-split,Eastern and Midland,IE06,14463.1
+current,IS00,IS,unchanged,Ísland,IS00,102700.7
+current,ITC1,IT,unchanged,Piemonte,ITC1,25398.3
+current,ITC2,IT,unchanged,Valle d’Aosta/Vallée d’Aoste,ITC2,3260.6
+current,ITC3,IT,unchanged,Liguria,ITC3,5418.2
+current,ITC4,IT,unchanged,Lombardia,ITC4,23879.6
+current,ITF1,IT,unchanged,Abruzzo,ITF1,10799.6
+current,ITF2,IT,unchanged,Molise,ITF2,4442.9
+current,ITF3,IT,unchanged,Campania,ITF3,13603.2
+current,ITF4,IT,unchanged,Puglia,ITF4,19365.3
+current,ITF5,IT,unchanged,Basilicata,ITF5,9989.3
+current,ITF6,IT,unchanged,Calabria,ITF6,15087.0
+current,ITG1,IT,unchanged,Sicilia,ITG1,25728.0
+current,ITG2,IT,unchanged,Sardegna,ITG2,24112.4
+current,ITH1,IT,unchanged,Provincia Autonoma di Bolzano/Bozen,ITH1,7397.9
+current,ITH2,IT,unchanged,Provincia Autonoma di Trento,ITH2,6206.9
+current,ITH3,IT,unchanged,Veneto,ITH3,17691.3
+current,ITH4,IT,unchanged,Friuli-Venezia Giulia,ITH4,7767.5
+current,ITH5,IT,unchanged,Emilia-Romagna,ITH5,22510.4
+current,ITI1,IT,unchanged,Toscana,ITI1,22989.7
+current,ITI2,IT,unchanged,Umbria,ITI2,8454.8
+current,ITI3,IT,unchanged,Marche,ITI3,9329.5
+current,ITI4,IT,unchanged,Lazio,ITI4,17213.7
+current,LT01,LT,current-split,Sostinės regionas,LT01,9733.7
+current,LT02,LT,current-split,Vidurio ir vakarų Lietuvos regionas,LT02,55163.1
+current,LU00,LU,unchanged,Luxembourg,LU00,2595.6
+current,LV00,LV,unchanged,Latvija,LV00,64592.3
+current,ME00,ME,unchanged,Crna Gora,ME00,13877.5
+current,MK00,MK,unchanged,Severna Makedonija,MK00,25436.4
+current,MT00,MT,unchanged,Malta,MT00,313.8
+current,NL11,NL,unchanged,Groningen,NL11,2401.9
+current,NL12,NL,unchanged,Friesland (NL),NL12,4011.7
+current,NL13,NL,unchanged,Drenthe,NL13,2678.0
+current,NL21,NL,unchanged,Overijssel,NL21,3421.8
+current,NL22,NL,unchanged,Gelderland,NL22,5136.2
+current,NL23,NL,unchanged,Flevoland,NL23,2411.9
+current,NL32,NL,unchanged,Noord-Holland,NL32,3411.3
+current,NL34,NL,unchanged,Zeeland,NL34,1931.5
+current,NL35,NL,renamed,Utrecht,NL31+NL35,1561.8
+current,NL36,NL,renamed,Zuid-Holland,NL33+NL36,3136.5
+current,NL41,NL,unchanged,Noord-Brabant,NL41,5084.5
+current,NL42,NL,unchanged,Limburg (NL),NL42,2211.8
+current,NO02,NO,unchanged,Innlandet,NO02,52071.6
+current,NO06,NO,unchanged,Trøndelag,NO06,42117.9
+current,NO07,NO,unchanged,Nord-Norge,NO07,112712.3
+current,NO08,NO,current-split,Oslo og Viken,NO08,25026.7
+current,NO09,NO,current-split,Agder og Sør-Østlandet,NO09,33881.4
+current,NO0A,NO,current-split,Vestlandet,NO0A,57454.3
+current,PL21,PL,unchanged,Małopolskie,PL21,15184.8
+current,PL22,PL,unchanged,Śląskie,PL22,12334.7
+current,PL41,PL,unchanged,Wielkopolskie,PL41,29826.4
+current,PL42,PL,unchanged,Zachodniopomorskie,PL42,22451.6
+current,PL43,PL,unchanged,Lubuskie,PL43,13988.8
+current,PL51,PL,unchanged,Dolnośląskie,PL51,19947.6
+current,PL52,PL,unchanged,Opolskie,PL52,9412.7
+current,PL61,PL,unchanged,Kujawsko-pomorskie,PL61,17971.9
+current,PL62,PL,unchanged,Warmińsko-mazurskie,PL62,24012.6
+current,PL63,PL,unchanged,Pomorskie,PL63,18177.0
+current,PL71,PL,unchanged,Łódzkie,PL71,18220.0
+current,PL72,PL,unchanged,Świętokrzyskie,PL72,11709.1
+current,PL81,PL,unchanged,Lubelskie,PL81,25123.8
+current,PL82,PL,unchanged,Podkarpackie,PL82,17846.6
+current,PL84,PL,unchanged,Podlaskie,PL84,20186.8
+current,PL91,PL,unchanged,Warszawski stołeczny,PL91,6102.9
+current,PL92,PL,unchanged,Mazowiecki regionalny,PL92,29454.1
+current,PT11,PT,unchanged,Norte,PT11,21286.4
+current,PT15,PT,unchanged,Algarve,PT15,4968.4
+current,PT19,PT,current-split,Centro (PT),PT19,23222.3
+current,PT1A,PT,current-split,Grande Lisboa,PT1A,1348.6
+current,PT1B,PT,current-split,Península de Setúbal,PT1B,1499.9
+current,PT1C,PT,current-split,Alentejo,PT1C,27249.0
+current,PT1D,PT,current-split,Oeste e Vale do Tejo,PT1D,9204.3
+current,PT20,PT,unchanged,Região Autónoma dos Açores,PT20,2322.8
+current,PT30,PT,unchanged,Região Autónoma da Madeira,PT30,800.0
+current,RO11,RO,unchanged,Nord-Vest,RO11,34151.8
+current,RO12,RO,unchanged,Centru,RO12,34111.3
+current,RO21,RO,unchanged,Nord-Est,RO21,36850.9
+current,RO22,RO,unchanged,Sud-Est,RO22,35742.9
+current,RO31,RO,unchanged,Sud-Muntenia,RO31,34463.9
+current,RO32,RO,unchanged,Bucureşti-Ilfov,RO32,1803.9
+current,RO41,RO,unchanged,Sud-Vest Oltenia,RO41,29209.9
+current,RO42,RO,unchanged,Vest,RO42,32033.9
+current,RS11,RS,unchanged,Beogradski region,RS11,3234.1
+current,RS12,RS,unchanged,Region Vojvodine,RS12,21501.4
+current,RS21,RS,unchanged,Region Sumadije i Zapadne Srbije,RS21,26493.2
+current,RS22,RS,unchanged,Region Juzne i Istocne Srbije,RS22,26252.1
+current,SE11,SE,unchanged,Stockholm,SE11,7057.7
+current,SE12,SE,unchanged,Östra Mellansverige,SE12,43296.8
+current,SE21,SE,unchanged,Småland med öarna,SE21,35985.8
+current,SE22,SE,unchanged,Sydsverige,SE22,14398.7
+current,SE23,SE,unchanged,Västsverige,SE23,34579.5
+current,SE31,SE,unchanged,Norra Mellansverige,SE31,72011.2
+current,SE32,SE,unchanged,Mellersta Norrland,SE32,77160.6
+current,SE33,SE,unchanged,Övre Norrland,SE33,165148.7
+current,SI03,SI,renamed,Vzhodna Slovenija,SI01+SI03,12431.2
+current,SI04,SI,renamed,Zahodna Slovenija,SI02+SI04,7842.4
+current,SK01,SK,unchanged,Bratislavský kraj,SK01,2051.9
+current,SK02,SK,unchanged,Západné Slovensko,SK02,14989.4
+current,SK03,SK,unchanged,Stredné Slovensko,SK03,16259.7
+current,SK04,SK,unchanged,Východné Slovensko,SK04,15721.1
+current,TR10,TR,unchanged,İstanbul,TR10,5463.1
+current,TR21,TR,unchanged,"Tekirdağ, Edirne, Kırklareli",TR21,18793.1
+current,TR22,TR,unchanged,"Balıkesir, Çanakkale",TR22,24393.3
+current,TR31,TR,unchanged,İzmir,TR31,11991.7
+current,TR32,TR,unchanged,"Aydın, Denizli, Muğla",TR32,32506.7
+current,TR33,TR,unchanged,"Manisa, Afyonkarahisar, Kütahya, Uşak",TR33,44438.4
+current,TR41,TR,unchanged,"Bursa, Eskişehir, Bilecik",TR41,29049.1
+current,TR42,TR,unchanged,"Kocaeli, Sakarya, Düzce, Bolu, Yalova",TR42,19831.1
+current,TR51,TR,unchanged,Ankara,TR51,25655.9
+current,TR52,TR,unchanged,"Konya, Karaman",TR52,49480.0
+current,TR61,TR,unchanged,"Antalya, Isparta, Burdur",TR61,36559.6
+current,TR62,TR,unchanged,"Adana, Mersin",TR62,29738.1
+current,TR63,TR,unchanged,"Hatay, Kahramanmaraş, Osmaniye",TR63,23155.1
+current,TR71,TR,unchanged,"Kırıkkale, Aksaray, Niğde, Nevşehir, Kırşehir",TR71,31911.5
+current,TR72,TR,unchanged,"Kayseri, Sivas, Yozgat",TR72,58906.8
+current,TR81,TR,unchanged,"Zonguldak, Karabük, Bartın",TR81,9802.1
+current,TR82,TR,unchanged,"Kastamonu, Çankırı, Sinop",TR82,26378.9
+current,TR83,TR,unchanged,"Samsun, Tokat, Çorum, Amasya",TR83,38002.0
+current,TR90,TR,unchanged,"Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane",TR90,35358.1
+current,TRA1,TR,unchanged,"Erzurum, Erzincan, Bayburt",TRA1,40365.7
+current,TRA2,TR,unchanged,"Ağrı, Kars, Iğdır, Ardahan",TRA2,29992.6
+current,TRB1,TR,unchanged,"Malatya, Elazığ, Bingöl, Tunceli",TRB1,37411.0
+current,TRB2,TR,unchanged,"Van, Muş, Bitlis, Hakkari",TRB2,44746.5
+current,TRC1,TR,unchanged,"Gaziantep, Adıyaman, Kilis",TRC1,15514.9
+current,TRC2,TR,unchanged,"Şanlıurfa, Diyarbakır",TRC2,34121.4
+current,TRC3,TR,unchanged,"Mardin, Batman, Şırnak, Siirt",TRC3,26050.0
+current,UKC1,UK,unchanged,Tees Valley and Durham (NUTS 2021),UKC1,3030.7
+current,UKC2,UK,unchanged,Northumberland and Tyne and Wear (NUTS 2021),UKC2,5576.2
+current,UKD1,UK,unchanged,Cumbria (NUTS 2021),UKD1,6830.3
+current,UKD3,UK,unchanged,Greater Manchester (NUTS 2021),UKD3,1277.4
+current,UKD4,UK,unchanged,Lancashire (NUTS 2021),UKD4,3081.9
+current,UKD6,UK,unchanged,Cheshire (NUTS 2021),UKD6,2266.9
+current,UKD7,UK,unchanged,Merseyside (NUTS 2021),UKD7,723.8
+current,UKE1,UK,unchanged,East Yorkshire and Northern Lincolnshire (NUTS 2021),UKE1,3523.6
+current,UKE2,UK,unchanged,North Yorkshire (NUTS 2021),UKE2,8321.0
+current,UKE3,UK,unchanged,South Yorkshire (NUTS 2021),UKE3,1553.7
+current,UKE4,UK,unchanged,West Yorkshire (NUTS 2021),UKE4,2031.4
+current,UKF1,UK,unchanged,Derbyshire and Nottinghamshire (NUTS 2021),UKF1,4793.4
+current,UKF2,UK,unchanged,"Leicestershire, Rutland and Northamptonshire (NUTS 2021)",UKF2,4920.2
+current,UKF3,UK,unchanged,Lincolnshire (NUTS 2021),UKF3,5927.4
+current,UKG1,UK,unchanged,"Herefordshire, Worcestershire and Warwickshire (NUTS 2021)",UKG1,5902.1
+current,UKG2,UK,unchanged,Shropshire and Staffordshire (NUTS 2021),UKG2,6209.0
+current,UKG3,UK,unchanged,West Midlands (NUTS 2021),UKG3,902.2
+current,UKH1,UK,unchanged,East Anglia (NUTS 2021),UKH1,12592.1
+current,UKH2,UK,unchanged,Bedfordshire and Hertfordshire (NUTS 2021),UKH2,2878.9
+current,UKH3,UK,unchanged,Essex (NUTS 2021),UKH3,3680.7
+current,UKI3,UK,current-split,Inner London - West (NUTS 2021),UKI3,108.9
+current,UKI4,UK,current-split,Inner London - East (NUTS 2021),UKI4,210.8
+current,UKI5,UK,current-split,Outer London - East and North East (NUTS 2021),UKI5,434.9
+current,UKI6,UK,current-split,Outer London - South (NUTS 2021),UKI6,355.8
+current,UKI7,UK,current-split,Outer London - West and North West (NUTS 2021),UKI7,466.3
+current,UKJ1,UK,unchanged,"Berkshire, Buckinghamshire and Oxfordshire (NUTS 2021)",UKJ1,5748.7
+current,UKJ2,UK,unchanged,"Surrey, East and West Sussex (NUTS 2021)",UKJ2,5462.9
+current,UKJ3,UK,unchanged,Hampshire and Isle of Wight (NUTS 2021),UKJ3,4156.0
+current,UKJ4,UK,unchanged,Kent (NUTS 2021),UKJ4,3738.5
+current,UKK1,UK,unchanged,"Gloucestershire, Wiltshire and Bristol/Bath area (NUTS 2021)",UKK1,7481.4
+current,UKK2,UK,unchanged,Dorset and Somerset (NUTS 2021),UKK2,6124.5
+current,UKK3,UK,unchanged,Cornwall and Isles of Scilly (NUTS 2021),UKK3,3578.8
+current,UKK4,UK,unchanged,Devon (NUTS 2021),UKK4,6723.4
+current,UKL1,UK,unchanged,West Wales and The Valleys (NUTS 2021),UKL1,13162.6
+current,UKL2,UK,unchanged,East Wales (NUTS 2021),UKL2,7658.5
+current,UKM5,UK,unchanged,North Eastern Scotland (NUTS 2021),UKM5,6515.9
+current,UKM6,UK,unchanged,Highlands and Islands (NUTS 2021),UKM6,41152.6
+current,UKM7,UK,current-split,Eastern Scotland (NUTS 2021),UKM7,13401.8
+current,UKM8,UK,current-split,West Central Scotland (NUTS 2021),UKM8,1980.0
+current,UKM9,UK,current-split,Southern Scotland (NUTS 2021),UKM9,15902.4
+current,UKN0,UK,unchanged,Northern Ireland (UK) (NUTS 2021),UKN0,14157.4

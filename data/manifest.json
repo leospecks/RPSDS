@@ -77,13 +77,14 @@
         ],
         "unit": [
           "PC_UNE",
-          "PC_ACT"
+          "PC_ACT",
+          "THS_PER"
         ]
       },
       "pub_lag_years": 1,
       "raw_file_retrieved_utc": "2026-12-04T21:19:55+00:00",
       "raw_sha256": "7d7fc4ae64ebffd6445a1d705ba744046642649752a5262139b8a2e14fd0d4b2",
-      "tidy_rows": 24136,
+      "tidy_rows": 36204,
       "nuts2_codes": 351,
       "years": [
         1999,

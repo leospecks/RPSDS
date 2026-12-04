@@ -50,8 +50,9 @@ DATASETS: list[Dataset] = [
             "sex": ["T"],
             "age": ["Y15-74"],
             "isced11": ["TOTAL"],
-            # PC_UNE: share of the unemployed; PC_ACT: share of the active population
-            "unit": ["PC_UNE", "PC_ACT"],
+            # PC_UNE: share of the unemployed; PC_ACT: share of the active population;
+            # THS_PER: counts, needed to aggregate regions when harmonising boundaries
+            "unit": ["PC_UNE", "PC_ACT", "THS_PER"],
         },
         pub_lag_years=1,
     ),

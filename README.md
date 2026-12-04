@@ -43,6 +43,28 @@ Eurostat flags are kept in the `flag` column: `b` = break in series, `u` = low r
 
 Note: Eurostat only serves the latest data vintage, so values can change slightly when the pipeline is re-run later. Compare `data/manifest.json` to see whether your download matches.
 
+Step 2: harmonise NUTS 2 boundaries into a consistent regional panel (takes about 5 minutes,
+mostly polygon overlaps; also downloads the GISCO boundary files of all NUTS versions once, ~170 MB):
+
+```
+python -m rpsds.harmonise
+```
+
+Eurostat publishes older years in older NUTS versions (e.g. Hungary's HU10 until 2012, then HU11 + HU12). We link codes whose territories overlap, using the official GISCO boundaries, and build two versions of the panel:
+
+- `stable`: linked codes are merged into one unit with the same territory in every year (e.g. HU11+HU12, 1999-2025).
+- `current`: only today's regions; a split region has data from the year of the split (HU11 and HU12 from 2013).
+
+Counts (unemployed, active population, employment, GDP, population) are summed across codes, and rates are recomputed from the sums. Method, thresholds and validation checks are in `rpsds/harmonise.py` and `reports/harmonisation.md`.
+
+| Path | Content | In git? |
+|---|---|---|
+| `data/processed/panel_<mode>.csv.gz` | One row per region unit and year: counts, `u_rate`, `u_rate_youth`, quality flags, `break` | no |
+| `data/processed/national.csv.gz` | National series (NUTS 0) from the same LFS datasets, for the relative target | no |
+| `data/processed/units_<mode>.geojson` | Simplified unit boundaries for maps (EPSG:3035) | no |
+| `data/region_units.csv` | Units, their member codes and names, for both modes | yes |
+| `reports/harmonisation.md` | Linked code groups, mode comparison, validation checks | yes |
+
 ## Building the presentation
 
 ```
