@@ -1,0 +1,365 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none]{metropolis}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% ---------- colours ----------
+\definecolor{eublue}{HTML}{1F3A68}
+\definecolor{accent}{HTML}{D9822B}
+\definecolor{softgrey}{HTML}{EEF1F5}
+\setbeamercolor{frametitle}{bg=eublue}
+\setbeamercolor{progress bar}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{block title}{bg=eublue!15,fg=eublue}
+\setbeamercolor{block body}{bg=softgrey}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Which European Regions Are at Risk of Rising Unemployment?}
+\subtitle{Predicting regional labour market deterioration with machine learning\\[0.3em]
+\small Project proposal}
+\author{Group members: Isabella, Marie \& Leo}
+\institute{Research and Policy Seminar: Data Science and Machine Learning}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================
+\begin{frame}{Outline}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents
+\end{frame}
+
+% =====================================================
+\section{Motivation \& Research Question}
+
+\begin{frame}{Motivation}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Unemployment in Europe differs \alert{much more across regions than across countries}: neighbouring regions in the same country can differ by 10+ percentage points
+        \item Shocks (2008--09, the euro crisis, COVID-19, the energy shock, the green transition) hit regions \alert{unevenly}
+        \item EU and national programmes (ESF+, Just Transition Fund, cohesion policy) must decide \alert{where} to spend money, often \alert{before} the damage shows up in the statistics
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{The policy problem is a prediction problem}
+        Policymakers do not need to know \emph{why} a region will deteriorate in order to target support there, they need a \alert{reliable early ranking}.\\[0.4em]
+        \footnotesize (cf.\ Kleinberg et al., 2015, ``Prediction policy problems'')
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Research question}
+  \begin{block}{Main research question}
+    Can regional labour market and economic indicators predict \alert{which European NUTS-2 regions will experience the largest increases in unemployment} over the following year?
+  \end{block}
+  \vspace{0.5em}
+  \textbf{Sub-questions}
+  \begin{enumerate}
+    \item Do flexible ML models (random forest, gradient boosting) \alert{beat simple benchmarks} (persistence, panel regression)?
+    \item \alert{Which indicators} carry predictive information (sector structure, education mix, youth / long-term unemployment, GDP dynamics)?
+    \item Does the model \alert{generalise to countries it has never seen}?
+  \end{enumerate}
+\end{frame}
+
+% =====================================================
+\section{Data}
+
+\begin{frame}{Data sources}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}L{3.4cm}L{4.2cm}L{6.4cm}@{}}
+    \toprule
+    \textbf{Variable group} & \textbf{Source} & \textbf{Content} \\
+    \midrule
+    Unemployment by education (\emph{core})
+      & Eurostat \code{lfst\_r\_lfu3rt}
+      & Unemployment rate by sex, age, educational attainment, NUTS-2, annual \\
+    Long-term unemployment
+      & Eurostat regional LFS
+      & Share of unemployed $\geq$ 12 months \\
+    Employment by sector
+      & Eurostat regional LFS (NACE Rev.~2)
+      & Shares of manufacturing, construction, tourism-related services, public sector \\
+    Regional GDP \& productivity
+      & Eurostat regional accounts / OECD Regional Statistics
+      & GDP per head (PPS), GDP growth, GVA per worker \\
+    Demographics
+      & Eurostat regional population
+      & Age structure, population growth \\
+    National context
+      & Eurostat / OECD
+      & National unemployment \& GDP growth (for relative target) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.5em}
+
+  \small
+  \textbf{Panel:} $\approx$ 240 NUTS-2 regions (EU-27 + EFTA) $\times$ $\approx$ 20 years (2000s--2024)
+  $\Rightarrow$ \alert{$\approx$ 4,000--5,000 region-years}
+\end{frame}
+
+\begin{frame}{Defining the target variable}
+  \textbf{Naive target:} change in regional unemployment rate
+  \[
+    \Delta u_{r,t+1} = u_{r,t+1} - u_{r,t}
+  \]
+  \textbf{Problem:} dominated by \alert{common shocks} (2009, 2020), which no regional indicator can foresee.
+
+  \vspace{0.5em}
+  \begin{block}{Our main target: deterioration \emph{relative to the country}}
+    \[
+      y_{r,t+1} = \Delta u_{r,t+1} - \Delta u_{c(r),t+1}
+    \]
+    ``Which regions will do \emph{worse than the rest of their country}?'' \\
+    \(\Rightarrow\) matches the policy question: \alert{where} to allocate a given budget.
+  \end{block}
+  \textbf{Secondary target (classification):} is region $r$ in the \alert{top 10\%} of unemployment increases in year $t+1$?
+\end{frame}
+
+% =====================================================
+\section{Empirical Setup}
+
+\begin{frame}{Pipeline}
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.35cm,
+      box/.style={rectangle, rounded corners=3pt, draw=eublue, fill=eublue!8,
+                  thick, align=center, minimum height=1.0cm, text width=2.15cm, font=\footnotesize},
+      arr/.style={-{Stealth[length=2.5mm]}, thick, accent}]
+    \node[box] (a) {\textbf{Collect}\\Eurostat / OECD API};
+    \node[box, right=of a] (b) {\textbf{Harmonise}\\NUTS versions, breaks, missing};
+    \node[box, right=of b] (c) {\textbf{Features}\\lags at $t$ (respecting release delays)};
+    \node[box, right=of c] (d) {\textbf{Models}\\benchmarks vs.\ ML};
+    \node[box, right=of d] (e) {\textbf{Evaluate}\\out-of-sample \& interpret};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+    \draw[arr] (d) -- (e);
+  \end{tikzpicture}
+
+  \vspace{0.4em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Predictors (known at time $t$)}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{0pt}
+        \item Unemployment level \& recent trend
+        \item Youth and long-term unemployment
+        \item Education composition of the unemployed
+        \item Sector shares (manufacturing, construction, \ldots)
+        \item GDP per head, GDP growth (lagged)
+        \item Demographics, country-level context
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Feature engineering}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{0pt}
+        \item Deviations from the national average
+        \item Spatial lags: average of neighbouring regions
+        \item Missing-value indicators
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Models: from simple to flexible}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & \textbf{Model} & \textbf{Role} \\
+    \midrule
+    0 & No change / last-year persistence & Naive benchmark \\
+    1 & Panel regression (OLS with fixed effects) & Standard econometric benchmark \\
+    2 & Elastic net & Regularised linear model, many predictors \\
+    3 & Random forest & Nonlinearities, interactions \\
+    4 & Gradient boosting (XGBoost / LightGBM) & Main ML model \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  \begin{itemize}
+    \item Hyperparameters tuned \alert{only on training periods} (time-ordered cross-validation)
+    \item Interpretation: \alert{permutation importance} and \alert{SHAP values} $\rightarrow$ which indicators matter?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Validation design: two out-of-sample tests}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{1. Over time (expanding window)}\\[0.3em]
+      \begin{tikzpicture}[scale=0.42, every node/.style={font=\scriptsize}]
+        \foreach \row/\tr in {0/6,1/7,2/8,3/9} {
+          \fill[eublue!60] (0,-\row) rectangle (\tr,-\row+0.7);
+          \fill[accent]    (\tr,-\row) rectangle (\tr+1,-\row+0.7);
+        }
+        \node[anchor=west] at (0,-4.1) {\textcolor{eublue}{$\blacksquare$} train \quad \textcolor{accent}{$\blacksquare$} test year};
+        \draw[-{Stealth}] (0,1.1) -- (10.5,1.1) node[right] {time};
+      \end{tikzpicture}\\[0.3em]
+      \small Never train on the future, which mimics real use
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{2. Across space (leave-one-country-out)}\\[0.3em]
+      \begin{tikzpicture}[scale=0.55, every node/.style={font=\scriptsize}]
+        \foreach \i/\c in {0/AT,1/DE,2/ES,3/FR,4/IT,5/PL,6/SE} {
+          \fill[eublue!60] (\i*1.3,0) rectangle (\i*1.3+1.1,0.7);
+          \node[white] at (\i*1.3+0.55,0.35) {\c};
+        }
+        \fill[accent] (2*1.3,0) rectangle (2*1.3+1.1,0.7);
+        \node[white] at (2*1.3+0.55,0.35) {ES};
+        \node[anchor=west] at (0,-0.6) {hold out all regions of one country};
+      \end{tikzpicture}\\[0.3em]
+      \small Tests whether patterns \alert{transfer}, e.g.\ to new member states or candidate countries
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3em}
+  \textbf{Metrics}
+  \begin{itemize}\footnotesize
+    \item Regression: RMSE, MAE, relative to the benchmarks
+    \item Ranking (policy-relevant): \alert{Spearman rank correlation}, \alert{precision@top-10\%}: ``of the regions we flagged, how many really deteriorated most?''
+  \end{itemize}
+\end{frame}
+
+% =====================================================
+\section{Policy Relevance}
+
+\begin{frame}{Why does this matter for policy?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Targeting}
+        Early warning lets retraining programmes, ESF+ and Just Transition Fund resources reach regions \alert{before} unemployment becomes entrenched
+      \end{block}
+      \begin{block}{Timeliness}
+        Regional statistics arrive with long delays, so a model built on available indicators can \alert{fill the information gap}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Diagnosis}
+        Variable importance shows \alert{which structural features} (e.g.\ manufacturing dependence, low-skill share) signal vulnerability
+      \end{block}
+      \begin{block}{Transferability}
+        The cross-country test shows whether one EU-wide tool is enough, or whether \alert{country-specific} monitoring is needed
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \small\textbf{Caveat:} our results are \emph{predictive}, not causal. They tell us \emph{where} to look, not \emph{which} intervention works.
+\end{frame}
+
+% =====================================================
+\section{Challenges \& Risks}
+
+\begin{frame}{Challenges and how we plan to handle them}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}L{4.6cm}L{9.4cm}@{}}
+    \toprule
+    \textbf{Challenge} & \textbf{Mitigation} \\
+    \midrule
+    NUTS boundary revisions (2013, 2016, 2021, 2024)
+      & Use Eurostat back-casted series in the current NUTS version; drop or merge regions that cannot be matched \\
+    Breaks in Labour Force Survey series (e.g.\ new LFS regulation in 2021)
+      & Year effects / relative target; robustness check excluding break years \\
+    Missing or unreliable cells (small regions, education breakdown)
+      & Total unemployment as target; education shares as predictors with missing indicators \\
+    Common shocks (2009, 2020)
+      & Relative-to-country target; report results with and without crisis years \\
+    Data leakage / publication lags
+      & Only use information available at $t$; regional GDP lagged an extra year \\
+    Small sample for ML, persistent series
+      & Strong regularisation, simple benchmarks, honest out-of-sample comparison \\
+    Spatial correlation between neighbours
+      & Leave-one-country-out validation; spatial-lag features \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =====================================================
+\section{Expected Results \& Contribution}
+
+\begin{frame}{Expected results \& contribution}
+  \textbf{Hypotheses}
+  \begin{itemize}
+    \item[H1] Gradient boosting beats persistence and panel regression in \alert{ranking} regions, even if RMSE gains are modest
+    \item[H2] Sector structure (manufacturing, construction) and the share of low-educated / long-term unemployed are the \alert{most informative} predictors
+    \item[H3] Performance \alert{drops} when predicting countries never seen in training
+  \end{itemize}
+
+  \vspace{0.2em}
+  \textbf{Contribution}
+  \begin{itemize}
+    \item Moves the regional unemployment literature (Blanchard \& Katz, 1992; Overman \& Puga, 2002) from \emph{explaining} to \alert{out-of-sample prediction}
+    \item A transparent, reproducible \alert{early-warning ranking} of EU regions
+  \end{itemize}
+  \small\emph{A null result (ML does not beat simple benchmarks) would also be informative: it would suggest simple monitoring rules are enough.}
+\end{frame}
+
+% =====================================================
+\section{Work Plan}
+
+\begin{frame}{Work plan}
+  \centering
+  \begin{tikzpicture}[x=1.05cm, y=0.55cm, every node/.style={font=\footnotesize}]
+    % week axis
+    \foreach \w in {1,...,8} \node at (\w+1.5,0.8) {W\w};
+    \draw[gray!50] (2,0.4) -- (10,0.4);
+    % tasks
+    \foreach \y/\name/\s/\e in {
+        0/Data collection \& API pipeline/2/4,
+        1/Harmonisation \& cleaning/3/5,
+        2/Feature engineering/4/6,
+        3/Benchmarks \& ML models/5/8,
+        4/Evaluation \& interpretation/7/9,
+        5/Write-up \& final presentation/8/10} {
+      \node[anchor=east] at (1.9,-\y) {\name};
+      \fill[eublue!70, rounded corners=2pt] (\s,-\y-0.3) rectangle (\e,-\y+0.3);
+    }
+  \end{tikzpicture}
+
+  \vspace{0.6em}
+  \small
+  \textbf{Tools:} Python (\code{pandas}, \code{eurostat} API package, \code{scikit-learn}, \code{lightgbm}, \code{shap}, \code{geopandas} for maps) $\cdot$ shared GitHub repository
+\end{frame}
+
+% =====================================================
+\begin{frame}{Summary \& questions for feedback}
+  \begin{block}{In one sentence}
+    We use $\approx$ 240 European regions over $\approx$ 20 years to test whether machine learning can \alert{flag the regions most at risk of rising unemployment one year ahead}, and which indicators drive those warnings.
+  \end{block}
+  \vspace{0.5em}
+  \textbf{Open questions we would welcome input on}
+  \begin{enumerate}
+    \item Relative-to-country target vs.\ raw changes: which is more useful for policy?
+    \item Should COVID-19 years be excluded, or treated as a stress test?
+    \item Is a one-year horizon right, or should we also try two years?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[standout]
+  Thank you!\\[0.5em]
+  \normalsize Questions \& feedback welcome
+\end{frame}
+
+% =====================================================
+\appendix
+\begin{frame}{References}
+  \small
+  \begin{itemize}
+    \item Blanchard, O.\ J.\ \& Katz, L.\ F.\ (1992). Regional evolutions. \emph{Brookings Papers on Economic Activity}, 1992(1), 1--75.
+    \item Kleinberg, J., Ludwig, J., Mullainathan, S.\ \& Obermeyer, Z.\ (2015). Prediction policy problems. \emph{American Economic Review}, 105(5), 491--495.
+    \item Mullainathan, S.\ \& Spiess, J.\ (2017). Machine learning: An applied econometric approach. \emph{Journal of Economic Perspectives}, 31(2), 87--106.
+    \item Overman, H.\ G.\ \& Puga, D.\ (2002). Unemployment clusters across Europe's regions and countries. \emph{Economic Policy}, 17(34), 115--148.
+    \item Eurostat. Regional labour market statistics (dataset \code{lfst\_r\_lfu3rt} and related tables). \url{https://ec.europa.eu/eurostat}
+    \item OECD. Regional Statistics database. \url{https://www.oecd.org/regional}
+  \end{itemize}
+\end{frame}
+
+\end{document}

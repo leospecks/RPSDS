@@ -1,0 +1,5 @@
+{
+    // Build LaTeX output next to the .tex file instead of in a build/ subfolder
+    // (overrides the global "%DIR%/build" setting for this project only)
+    "latex-workshop.latex.outDir": "%DIR%"
+}
