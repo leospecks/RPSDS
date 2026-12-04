@@ -1,0 +1,216 @@
+{
+  "datasets": {
+    "demo_r_pjangroup": {
+      "description": "Population on 1 January by 5-year age group and sex, NUTS 2",
+      "role": "predictor",
+      "filters": {
+        "sex": [
+          "T"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:34+00:00",
+      "raw_sha256": "703905a88eaffdbc3b5d8de867f25485c784fe8ee1adcf444ee378b5a9230bb4",
+      "tidy_rows": 341312,
+      "nuts2_codes": 359,
+      "years": [
+        1990,
+        2025
+      ]
+    },
+    "lfst_r_lfe2en2": {
+      "description": "Employment (thousand persons) by NACE Rev. 2, NUTS 2 (LFS, from 2008)",
+      "role": "predictor",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:24+00:00",
+      "raw_sha256": "22c79c2c59c68fc57beec9fc07d01ae7a3a243f5d6da31b73bca984a9590e175",
+      "tidy_rows": 94994,
+      "nuts2_codes": 351,
+      "years": [
+        2008,
+        2025
+      ]
+    },
+    "lfst_r_lfp2act": {
+      "description": "Economically active population (thousand persons) by sex, age, NUTS 2 (LFS)",
+      "role": "predictor",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74",
+          "Y15-24",
+          "Y15-64"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:12+00:00",
+      "raw_sha256": "720275d49ff734503c33acd8df426acc194e6926f61486ffed491c64201161e1",
+      "tidy_rows": 36204,
+      "nuts2_codes": 351,
+      "years": [
+        1999,
+        2025
+      ]
+    },
+    "lfst_r_lfu2ltu": {
+      "description": "Long-term unemployment (12 months or more), NUTS 2 (LFS)",
+      "role": "predictor",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74"
+        ],
+        "isced11": [
+          "TOTAL"
+        ],
+        "unit": [
+          "PC_UNE",
+          "PC_ACT"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:19:55+00:00",
+      "raw_sha256": "7d7fc4ae64ebffd6445a1d705ba744046642649752a5262139b8a2e14fd0d4b2",
+      "tidy_rows": 24136,
+      "nuts2_codes": 351,
+      "years": [
+        1999,
+        2025
+      ]
+    },
+    "lfst_r_lfu3pers": {
+      "description": "Unemployment (thousand persons) by sex, age, education, NUTS 2 (LFS)",
+      "role": "predictor",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74",
+          "Y15-24"
+        ],
+        "isced11": [
+          "TOTAL",
+          "ED0-2",
+          "ED3_4",
+          "ED5-8"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:05+00:00",
+      "raw_sha256": "93f07a0f4e3eb22c3e1a8629af7b5127bf31708400dc2ce9103540e0b27f4497",
+      "tidy_rows": 95383,
+      "nuts2_codes": 351,
+      "years": [
+        1999,
+        2025
+      ]
+    },
+    "lfst_r_lfu3rt": {
+      "description": "Unemployment rate (%) by sex, age, educational attainment, NUTS 2 (LFS)",
+      "role": "target",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74",
+          "Y15-24",
+          "Y_GE25"
+        ],
+        "isced11": [
+          "TOTAL",
+          "ED0-2",
+          "ED3_4",
+          "ED5-8"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:19:48+00:00",
+      "raw_sha256": "70f52b91aa48a27697d9df82f44f2898767f29f917ec3b54c0cb39c786b7ba88",
+      "tidy_rows": 144520,
+      "nuts2_codes": 351,
+      "years": [
+        1999,
+        2025
+      ]
+    },
+    "nama_10r_2gdp": {
+      "description": "Gross domestic product (GDP) at current market prices, NUTS 2",
+      "role": "predictor",
+      "filters": {
+        "unit": [
+          "EUR_HAB",
+          "PPS_EU27_2020_HAB",
+          "MIO_EUR",
+          "MIO_PPS_EU27_2020"
+        ]
+      },
+      "pub_lag_years": 2,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:31+00:00",
+      "raw_sha256": "17c11e3bac44752eee086d41661d82a7573be78f3d56410075a1bbba5c2f7db2",
+      "tidy_rows": 42048,
+      "nuts2_codes": 293,
+      "years": [
+        2000,
+        2024
+      ]
+    },
+    "nama_10r_3empers": {
+      "description": "Employment (thousand persons) by NACE Rev. 2, NUTS 2 (regional accounts, from 2000)",
+      "role": "predictor",
+      "filters": {
+        "wstatus": [
+          "EMP"
+        ]
+      },
+      "pub_lag_years": 2,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:15+00:00",
+      "raw_sha256": "848d90a7d9037b65408d76da4bef3b75ef35c72097d333a9ae90221c668ef1a7",
+      "tidy_rows": 138579,
+      "nuts2_codes": 256,
+      "years": [
+        2000,
+        2024
+      ]
+    },
+    "une_rt_a": {
+      "description": "Unemployment by sex and age, annual (national, cross-check only)",
+      "role": "context",
+      "filters": {
+        "sex": [
+          "T"
+        ],
+        "age": [
+          "Y15-74"
+        ],
+        "unit": [
+          "PC_ACT"
+        ]
+      },
+      "pub_lag_years": 1,
+      "raw_file_retrieved_utc": "2026-12-04T21:20:39+00:00",
+      "raw_sha256": "ab5b2f0130752cafbea78fe4ed9e6fd140f0ab7b5abdc68b15dbd8339b8524d0",
+      "tidy_rows": 584,
+      "nuts2_codes": 0,
+      "years": [
+        2003,
+        2025
+      ]
+    }
+  },
+  "source": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1",
+  "note": "Eurostat serves only the latest data vintage; re-running the pipeline later may give slightly different (revised) values."
+}
