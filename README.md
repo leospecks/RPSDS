@@ -85,6 +85,14 @@ One row per region and origin year t. The forecast is made after the LFS results
 | `data/region_neighbours_<mode>.csv` | Pairs of neighbouring regions (within 1 km) | yes |
 | `reports/features.md` | Feature dictionary, coverage, target summary, checks | yes |
 
+Step 4: exploratory analysis (about 20 seconds):
+
+```
+python -m rpsds.eda
+```
+
+Writes `reports/eda.md` with figures in `reports/figures/`: maps of unemployment, the target and how often regions are in the top 10%; developments over time; persistence and mean reversion; target distribution; feature coverage and correlations. Descriptive only; nothing is used to choose features or models.
+
 ## Building the presentation
 
 ```
