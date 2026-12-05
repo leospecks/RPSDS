@@ -1,0 +1,280 @@
+unit,name,country,u_2025,u_rel_2025,predicted_y_rel_2025_2026,rank_in_country,regions_in_country,top20_in_country
+AT32,Salzburg,AT,3.489,-2.175,0.169,1.0,9,True
+AT13,Wien,AT,9.906,4.242,0.066,2.0,9,True
+AT12,Niederösterreich,AT,4.385,-1.28,0.003,3.0,9,False
+AT11,Burgenland,AT,4.928,-0.736,-0.029,4.0,9,False
+AT33,Tirol,AT,3.753,-1.911,-0.076,5.0,9,False
+AT34,Vorarlberg,AT,4.324,-1.341,-0.112,6.0,9,False
+AT21,Kärnten,AT,4.813,-0.851,-0.14,7.0,9,False
+AT22,Steiermark,AT,5.032,-0.633,-0.144,8.0,9,False
+AT31,Oberösterreich,AT,4.629,-1.035,-0.206,9.0,9,False
+BE25,Prov. West-Vlaanderen,BE,3.006,-3.188,0.14,1.0,11,True
+BE21,Prov. Antwerpen,BE,4.335,-1.859,0.096,2.0,11,True
+BE33,Prov. Liège,BE,7.182,0.988,0.036,3.0,11,True
+BE22,Prov. Limburg (BE),BE,4.346,-1.849,0.0,4.0,11,False
+BE31,Prov. Brabant wallon,BE,6.674,0.479,-0.033,5.0,11,False
+BE23,Prov. Oost-Vlaanderen,BE,4.168,-2.026,-0.108,6.0,11,False
+BE32,Prov. Hainaut,BE,8.957,2.762,-0.139,7.0,11,False
+BE10,Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest,BE,12.562,6.367,-0.143,8.0,11,False
+BE35,Prov. Namur,BE,7.739,1.545,-0.158,9.0,11,False
+BE34,Prov. Luxembourg (BE),BE,6.653,0.458,-0.202,10.0,11,False
+BE24,Prov. Vlaams-Brabant,BE,5.523,-0.671,-0.217,11.0,11,False
+BG41,Yugozapaden,BG,1.906,-1.624,0.185,1.0,6,True
+BG32,Severen tsentralen,BG,4.043,0.512,0.155,2.0,6,True
+BG42,Yuzhen tsentralen,BG,3.24,-0.291,-0.021,3.0,6,False
+BG31,Severozapaden,BG,7.314,3.784,-0.064,4.0,6,False
+BG33,Severoiztochen,BG,3.91,0.38,-0.106,5.0,6,False
+BG34,Yugoiztochen,BG,4.574,1.044,-0.136,6.0,6,False
+CH06,Zentralschweiz,CH,2.982,-1.904,0.075,1.0,7,True
+CH05,Ostschweiz,CH,3.339,-1.547,-0.009,2.0,7,True
+CH03,Nordwestschweiz,CH,4.605,-0.281,-0.034,3.0,7,False
+CH02,Espace Mittelland,CH,4.564,-0.323,-0.039,4.0,7,False
+CH01,Région lémanique,CH,7.795,2.909,-0.055,5.0,7,False
+CH07,Ticino,CH,6.562,1.676,-0.166,6.0,7,False
+CH04,Zürich,CH,4.491,-0.395,-0.168,7.0,7,False
+CZ03,Jihozápad,CZ,2.201,-0.597,0.039,1.0,8,True
+CZ01,Praha,CZ,1.787,-1.012,0.016,2.0,8,True
+CZ02,Střední Čechy,CZ,1.488,-1.31,-0.003,3.0,8,False
+CZ07,Střední Morava,CZ,2.715,-0.084,-0.009,4.0,8,False
+CZ06,Jihovýchod,CZ,2.544,-0.254,-0.055,5.0,8,False
+CZ05,Severovýchod,CZ,3.299,0.501,-0.07,6.0,8,False
+CZ04,Severozápad,CZ,4.794,1.996,-0.18,7.0,8,False
+CZ08,Moravskoslezsko,CZ,4.318,1.52,-0.206,8.0,8,False
+DE72,Gießen,DE,2.701,-1.145,0.216,1.0,37,True
+DEB1,Koblenz,DE,2.932,-0.913,0.145,2.0,37,True
+DE94,Weser-Ems,DE,2.921,-0.924,0.105,3.0,37,True
+DE80,Mecklenburg-Vorpommern,DE,3.555,-0.29,0.096,4.0,37,True
+DE12,Karlsruhe,DE,3.421,-0.424,0.069,5.0,37,True
+DEG0,Thüringen,DE,3.711,-0.134,0.067,6.0,37,True
+DEA3,Münster,DE,3.389,-0.456,0.065,7.0,37,True
+DE71,Darmstadt,DE,3.578,-0.267,0.06,8.0,37,True
+DEA5,Arnsberg,DE,4.684,0.839,0.049,9.0,37,False
+DE27,Schwaben,DE,2.727,-1.118,0.044,10.0,37,False
+DE23,Oberpfalz,DE,2.78,-1.065,0.035,11.0,37,False
+DE14,Tübingen,DE,2.88,-0.966,0.029,12.0,37,False
+DEA1,Düsseldorf,DE,4.849,1.003,0.017,13.0,37,False
+DE93,Lüneburg,DE,3.282,-0.563,0.016,14.0,37,False
+DE21,Oberbayern,DE,2.98,-0.865,0.001,15.0,37,False
+DE26,Unterfranken,DE,3.047,-0.799,0.001,16.0,37,False
+DEA2,Köln,DE,3.895,0.049,-0.009,17.0,37,False
+DE91,Braunschweig,DE,3.893,0.047,-0.021,18.0,37,False
+DE24,Oberfranken,DE,3.178,-0.667,-0.031,19.0,37,False
+DE13,Freiburg,DE,3.125,-0.721,-0.04,20.0,37,False
+DEC0,Saarland,DE,4.078,0.233,-0.047,21.0,37,False
+DEA4,Detmold,DE,3.68,-0.165,-0.056,22.0,37,False
+DEF0,Schleswig-Holstein,DE,3.657,-0.188,-0.06,23.0,37,False
+DE40,Brandenburg,DE,3.788,-0.057,-0.094,24.0,37,False
+DE11,Stuttgart,DE,3.606,-0.239,-0.118,25.0,37,False
+DE22,Niederbayern,DE,2.872,-0.973,-0.143,26.0,37,False
+DE30,Berlin,DE,6.53,2.685,-0.157,27.0,37,False
+DEB3,Rheinhessen-Pfalz,DE,4.034,0.188,-0.166,28.0,37,False
+DEE0,Sachsen-Anhalt,DE,4.862,1.017,-0.189,29.0,37,False
+DE92,Hannover,DE,3.941,0.096,-0.191,30.0,37,False
+DED5,Leipzig,DE,5.243,1.397,-0.262,31.0,37,False
+DE60,Hamburg,DE,5.292,1.447,-0.273,32.0,37,False
+DE25,Mittelfranken,DE,3.788,-0.057,-0.278,33.0,37,False
+DED2,Dresden,DE,4.71,0.865,-0.349,34.0,37,False
+DE73,Kassel,DE,3.597,-0.248,-0.359,35.0,37,False
+DE50,Bremen,DE,5.112,1.267,-0.396,36.0,37,False
+DED4,Chemnitz,DE,4.405,0.559,-0.397,37.0,37,False
+DK02,Sjælland,DK,5.444,-0.922,0.081,1.0,5,True
+DK03,Syddanmark,DK,6.09,-0.276,-0.097,2.0,5,False
+DK04,Midtjylland,DK,6.46,0.094,-0.107,3.0,5,False
+DK01,Hovedstaden,DK,6.781,0.415,-0.109,4.0,5,False
+DK05,Nordjylland,DK,6.531,0.165,-0.206,5.0,5,False
+EL43,Kriti,EL,5.121,-3.76,0.772,1.0,13,True
+EL61,Thessalia,EL,6.254,-2.627,0.75,2.0,13,True
+EL41,Voreio Aigaio,EL,6.378,-2.503,0.63,3.0,13,True
+EL62,Ionia Nisia,EL,9.0,0.119,0.284,4.0,13,False
+EL42,Notio Aigaio,EL,7.332,-1.549,0.277,5.0,13,False
+EL30,Attiki,EL,8.107,-0.774,0.132,6.0,13,False
+EL65,Peloponnisos,EL,8.283,-0.598,0.018,7.0,13,False
+EL54,Ipeiros,EL,9.907,1.026,0.01,8.0,13,False
+EL51,"Anatoliki Makedonia, Thraki",EL,10.596,1.715,-0.119,9.0,13,False
+EL64,Sterea Elláda,EL,8.538,-0.343,-0.199,10.0,13,False
+EL63,Dytiki Elláda,EL,9.711,0.83,-0.212,11.0,13,False
+EL52,Kentriki Makedonia,EL,11.725,2.844,-0.293,12.0,13,False
+EL53,Dytiki Makedonia,EL,15.336,6.455,-0.92,13.0,13,False
+ES30,Comunidad de Madrid,ES,7.978,-2.533,0.434,1.0,19,True
+ES21,País Vasco,ES,7.337,-3.175,0.354,2.0,19,True
+ES23,La Rioja,ES,8.128,-2.384,0.335,3.0,19,True
+ES13,Cantabria,ES,7.332,-3.179,0.266,4.0,19,True
+ES51,Cataluña,ES,8.367,-2.145,0.236,5.0,19,False
+ES24,Aragón,ES,8.048,-2.464,0.189,6.0,19,False
+ES11,Galicia,ES,8.354,-2.158,0.181,7.0,19,False
+ES53,Illes Balears,ES,8.844,-1.668,0.123,8.0,19,False
+ES22,Comunidad Foral de Navarra,ES,7.695,-2.817,0.116,9.0,19,False
+ES41,Castilla y León,ES,8.562,-1.95,0.06,10.0,19,False
+ES52,Comunitat Valenciana,ES,11.575,1.063,-0.02,11.0,19,False
+ES12,Principado de Asturias,ES,8.85,-1.662,-0.038,12.0,19,False
+ES70,Canarias,ES,13.533,3.022,-0.149,13.0,19,False
+ES64,Ciudad de Melilla,ES,24.731,14.219,-0.152,14.0,19,False
+ES62,Región de Murcia,ES,12.096,1.584,-0.199,15.0,19,False
+ES42,Castilla-La Mancha,ES,12.771,2.259,-0.253,16.0,19,False
+ES63,Ciudad de Ceuta,ES,24.331,13.819,-0.276,17.0,19,False
+ES61,Andalucía,ES,15.229,4.717,-0.314,18.0,19,False
+ES43,Extremadura,ES,14.746,4.234,-0.401,19.0,19,False
+FI1C,Etelä-Suomi,FI,9.573,-0.113,0.002,1.0,4,True
+FI19,Länsi-Suomi,FI,9.153,-0.533,-0.069,2.0,4,False
+FI1D,Pohjois- ja Itä-Suomi,FI,9.044,-0.642,-0.073,3.0,4,False
+FI1B,Helsinki-Uusimaa,FI,10.648,0.962,-0.152,4.0,4,False
+FRF1,Alsace,FR,5.049,-2.664,0.399,1.0,27,True
+FRH0,Bretagne,FR,5.582,-2.13,0.237,2.0,27,True
+FRK1,Auvergne,FR,6.411,-1.301,0.212,3.0,27,True
+FRF2,Champagne-Ardenne,FR,7.009,-0.704,0.154,4.0,27,True
+FRE2,Picardie,FR,7.468,-0.244,0.114,5.0,27,True
+FRD1,Basse-Normandie,FR,6.565,-1.147,0.083,6.0,27,True
+FRM0,Corse,FR,7.301,-0.411,0.047,7.0,27,False
+FRF3,Lorraine,FR,7.76,0.048,0.045,8.0,27,False
+FRB0,Centre — Val de Loire,FR,6.131,-1.582,0.019,9.0,27,False
+FRC1,Bourgogne,FR,6.971,-0.741,-0.046,10.0,27,False
+FRJ2,Midi-Pyrénées,FR,6.516,-1.197,-0.06,11.0,27,False
+FRY3,Guyane,FR,16.953,9.241,-0.062,12.0,27,False
+FRI2,Limousin,FR,6.15,-1.563,-0.075,13.0,27,False
+FRK2,Rhône-Alpes,FR,7.103,-0.61,-0.087,14.0,27,False
+FRI3,Poitou-Charentes,FR,6.39,-1.322,-0.111,15.0,27,False
+FRL0,Provence-Alpes-Côte d’Azur,FR,7.285,-0.428,-0.136,16.0,27,False
+FRJ1,Languedoc-Roussillon,FR,8.894,1.182,-0.153,17.0,27,False
+FRG0,Pays de la Loire,FR,6.635,-1.078,-0.157,18.0,27,False
+FRE1,Nord-Pas de Calais,FR,8.992,1.279,-0.204,19.0,27,False
+FRY5,Mayotte,FR,24.862,17.149,-0.208,20.0,27,False
+FRD2,Haute-Normandie,FR,7.989,0.276,-0.267,21.0,27,False
+FR10,Ile de France,FR,8.834,1.121,-0.276,22.0,27,False
+FRI1,Aquitaine,FR,7.68,-0.032,-0.281,23.0,27,False
+FRY1,Guadeloupe,FR,16.624,8.911,-0.402,24.0,27,False
+FRY2,Martinique,FR,13.408,5.696,-0.424,25.0,27,False
+FRY4,La Réunion,FR,16.291,8.579,-0.459,26.0,27,False
+FRC2,Franche-Comté,FR,8.158,0.445,-0.707,27.0,27,False
+HR06,Sjeverna Hrvatska,HR,3.007,-1.852,0.13,1.0,4,True
+HR05,Grad Zagreb,HR,2.964,-1.895,0.06,2.0,4,False
+HR03,Jadranska Hrvatska,HR,5.517,0.658,0.04,3.0,4,False
+HR02,Panonska Hrvatska,HR,7.354,2.496,-0.285,4.0,4,False
+HU33,Dél-Alföld,HU,4.767,0.335,0.006,1.0,8,True
+HU22,Nyugat-Dunántúl,HU,3.057,-1.375,0.0,2.0,8,True
+HU12,Pest,HU,2.967,-1.465,-0.038,3.0,8,False
+HU32,Észak-Alföld,HU,6.15,1.718,-0.059,4.0,8,False
+HU21,Közép-Dunántúl,HU,3.156,-1.276,-0.092,5.0,8,False
+HU31,Észak-Magyarország,HU,7.003,2.571,-0.138,6.0,8,False
+HU11,Budapest,HU,3.226,-1.205,-0.146,7.0,8,False
+HU23,Dél-Dunántúl,HU,6.452,2.02,-0.15,8.0,8,False
+IE05,Southern,IE,4.232,-0.444,0.084,1.0,3,True
+IE06,Eastern and Midland,IE,4.919,0.243,-0.036,2.0,3,False
+IE04,Northern and Western,IE,4.81,0.134,-0.096,3.0,3,False
+ITC2,Valle d’Aosta/Vallée d’Aoste,IT,3.879,-2.269,0.474,1.0,21,True
+ITC4,Lombardia,IT,2.958,-3.189,0.434,2.0,21,True
+ITF2,Molise,IT,6.206,0.059,0.42,3.0,21,True
+ITH2,Provincia Autonoma di Trento,IT,2.242,-3.906,0.412,4.0,21,True
+ITF5,Basilicata,IT,5.311,-0.837,0.378,5.0,21,True
+ITH1,Provincia Autonoma di Bolzano/Bozen,IT,1.774,-4.374,0.376,6.0,21,False
+ITH5,Emilia-Romagna,IT,4.105,-2.043,0.182,7.0,21,False
+ITC3,Liguria,IT,4.663,-1.485,0.125,8.0,21,False
+ITI2,Umbria,IT,4.56,-1.587,0.103,9.0,21,False
+ITI1,Toscana,IT,4.299,-1.849,0.101,10.0,21,False
+ITH3,Veneto,IT,3.421,-2.727,0.097,11.0,21,False
+ITI4,Lazio,IT,5.515,-0.633,0.08,12.0,21,False
+ITF6,Calabria,IT,9.838,3.69,-0.103,13.0,21,False
+ITF1,Abruzzo,IT,6.545,0.397,-0.13,14.0,21,False
+ITI3,Marche,IT,5.083,-1.065,-0.145,15.0,21,False
+ITH4,Friuli-Venezia Giulia,IT,4.612,-1.535,-0.223,16.0,21,False
+ITG1,Sicilia,IT,12.167,6.019,-0.267,17.0,21,False
+ITC1,Piemonte,IT,6.034,-0.114,-0.275,18.0,21,False
+ITF4,Puglia,IT,10.01,3.863,-0.339,19.0,21,False
+ITG2,Sardegna,IT,9.267,3.119,-0.351,20.0,21,False
+ITF3,Campania,IT,13.944,7.797,-0.495,21.0,21,False
+LT01,Sostinės regionas,LT,5.127,-1.757,0.206,1.0,2,True
+LT02,Vidurio ir vakarų Lietuvos regionas,LT,7.754,0.87,-0.15,2.0,2,False
+NL34,Zeeland,NL,2.151,-1.721,0.18,1.0,12,True
+NL42,Limburg (NL),NL,3.04,-0.833,0.122,2.0,12,True
+NL22,Gelderland,NL,3.375,-0.497,0.097,3.0,12,True
+NL32,Noord-Holland,NL,3.803,-0.07,0.013,4.0,12,False
+NL23,Flevoland,NL,3.747,-0.126,0.01,5.0,12,False
+NL12,Friesland (NL),NL,4.004,0.132,-0.036,6.0,12,False
+NL35,Utrecht,NL,3.834,-0.038,-0.049,7.0,12,False
+NL13,Drenthe,NL,3.602,-0.27,-0.059,8.0,12,False
+NL11,Groningen,NL,4.558,0.685,-0.063,9.0,12,False
+NL41,Noord-Brabant,NL,3.503,-0.37,-0.08,10.0,12,False
+NL21,Overijssel,NL,3.736,-0.136,-0.129,11.0,12,False
+NL36,Zuid-Holland,NL,4.838,0.966,-0.191,12.0,12,False
+NO02,Innlandet,NO,4.094,-0.391,0.117,1.0,6,True
+NO09,Agder og Sør-Østlandet,NO,4.607,0.122,0.013,2.0,6,True
+NO0A,Vestlandet,NO,4.089,-0.396,-0.008,3.0,6,False
+NO07,Nord-Norge,NO,3.534,-0.951,-0.027,4.0,6,False
+NO08,Oslo og Viken,NO,4.948,0.463,-0.033,5.0,6,False
+NO06,Trøndelag,NO,4.681,0.196,-0.223,6.0,6,False
+PL84,Podlaskie,PL,2.585,-0.559,0.206,1.0,16,True
+PL82,Podkarpackie,PL,3.61,0.466,0.127,2.0,16,True
+PL62,Warmińsko-mazurskie,PL,3.339,0.195,0.097,3.0,16,True
+PL42,Zachodniopomorskie,PL,2.878,-0.266,0.052,4.0,16,True
+PL91,Warszawski stołeczny,PL,2.147,-0.997,0.047,5.0,16,False
+PL22,Śląskie,PL,2.624,-0.52,0.019,6.0,16,False
+PL21,Małopolskie,PL,2.75,-0.394,-0.003,7.0,16,False
+PL71,Łódzkie,PL,3.455,0.311,-0.027,8.0,16,False
+PL61,Kujawsko-pomorskie,PL,4.059,0.915,-0.059,9.0,16,False
+PL41,Wielkopolskie,PL,2.823,-0.321,-0.09,10.0,16,False
+PL51,Dolnośląskie,PL,3.409,0.265,-0.097,11.0,16,False
+PL63,Pomorskie,PL,2.728,-0.416,-0.113,12.0,16,False
+PL92,Mazowiecki regionalny,PL,4.1,0.956,-0.225,13.0,16,False
+PL72,Świętokrzyskie,PL,4.251,1.107,-0.235,14.0,16,False
+PL52,Opolskie,PL,3.448,0.304,-0.355,15.0,16,False
+PL81,Lubelskie,PL,5.278,2.133,-0.748,16.0,16,False
+PT1D,Oeste e Vale do Tejo,PT,5.182,-0.857,0.238,1.0,9,True
+PT15,Algarve,PT,5.65,-0.389,0.223,2.0,9,True
+PT20,Região Autónoma dos Açores,PT,4.917,-1.122,0.14,3.0,9,False
+PT30,Região Autónoma da Madeira,PT,5.455,-0.584,0.089,4.0,9,False
+PT19,Centro (PT),PT,4.976,-1.063,0.087,5.0,9,False
+PT1C,Alentejo,PT,5.504,-0.535,0.065,6.0,9,False
+PT1A,Grande Lisboa,PT,6.369,0.33,-0.04,7.0,9,False
+PT11,Norte,PT,6.294,0.255,-0.127,8.0,9,False
+PT1B,Península de Setúbal,PT,8.011,1.972,-0.252,9.0,9,False
+RO32,Bucureşti-Ilfov,RO,1.803,-4.306,0.35,1.0,8,True
+RO12,Centru,RO,4.128,-1.981,0.286,2.0,8,True
+RO21,Nord-Est,RO,5.667,-0.442,0.144,3.0,8,False
+RO41,Sud-Vest Oltenia,RO,6.865,0.756,0.109,4.0,8,False
+RO42,Vest,RO,5.136,-0.973,-0.18,5.0,8,False
+RO11,Nord-Vest,RO,5.872,-0.237,-0.23,6.0,8,False
+RO31,Sud-Muntenia,RO,8.583,2.474,-0.373,7.0,8,False
+RO22,Sud-Est,RO,11.292,5.183,-0.418,8.0,8,False
+RS21,Region Sumadije i Zapadne Srbije,RS,8.703,-0.026,0.099,1.0,4,True
+RS11,Beogradski region,RS,6.944,-1.785,0.081,2.0,4,False
+RS12,Region Vojvodine,RS,8.046,-0.684,0.007,3.0,4,False
+RS22,Region Juzne i Istocne Srbije,RS,12.05,3.32,-0.261,4.0,4,False
+SE32,Mellersta Norrland,SE,6.552,-2.288,0.405,1.0,8,True
+SE12,Östra Mellansverige,SE,9.422,0.582,0.031,2.0,8,True
+SE21,Småland med öarna,SE,7.25,-1.59,-0.007,3.0,8,False
+SE23,Västsverige,SE,8.55,-0.29,-0.065,4.0,8,False
+SE11,Stockholm,SE,9.065,0.225,-0.094,5.0,8,False
+SE22,Sydsverige,SE,10.331,1.491,-0.25,6.0,8,False
+SE31,Norra Mellansverige,SE,8.404,-0.437,-0.305,7.0,8,False
+SE33,Övre Norrland,SE,7.3,-1.541,-0.462,8.0,8,False
+SI04,Zahodna Slovenija,SI,3.592,-0.294,-0.02,1.0,2,True
+SI03,Vzhodna Slovenija,SI,4.164,0.278,-0.06,2.0,2,False
+SK02,Západné Slovensko,SK,3.308,-2.117,0.277,1.0,4,True
+SK01,Bratislavský kraj,SK,2.497,-2.929,0.242,2.0,4,False
+SK03,Stredné Slovensko,SK,5.434,0.009,-0.058,3.0,4,False
+SK04,Východné Slovensko,SK,9.485,4.06,-0.121,4.0,4,False
+TR22,"Balıkesir, Çanakkale",TR,5.621,-2.774,0.349,1.0,26,True
+TR72,"Kayseri, Sivas, Yozgat",TR,6.845,-1.549,0.345,2.0,26,True
+TR82,"Kastamonu, Çankırı, Sinop",TR,5.552,-2.842,0.326,3.0,26,True
+TR61,"Antalya, Isparta, Burdur",TR,5.655,-2.739,0.285,4.0,26,True
+TR32,"Aydın, Denizli, Muğla",TR,6.965,-1.429,0.253,5.0,26,True
+TRA2,"Ağrı, Kars, Iğdır, Ardahan",TR,8.152,-0.242,0.22,6.0,26,True
+TR90,"Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane",TR,6.815,-1.579,0.198,7.0,26,False
+TR52,"Konya, Karaman",TR,7.107,-1.288,0.18,8.0,26,False
+TRC2,"Şanlıurfa, Diyarbakır",TR,8.806,0.412,0.158,9.0,26,False
+TRA1,"Erzurum, Erzincan, Bayburt",TR,7.299,-1.095,0.145,10.0,26,False
+TR33,"Manisa, Afyonkarahisar, Kütahya, Uşak",TR,6.403,-1.991,0.075,11.0,26,False
+TR51,Ankara,TR,8.455,0.061,0.073,12.0,26,False
+TR71,"Kırıkkale, Aksaray, Niğde, Nevşehir, Kırşehir",TR,8.266,-0.128,0.032,13.0,26,False
+TR42,"Kocaeli, Sakarya, Düzce, Bolu, Yalova",TR,8.498,0.104,0.026,14.0,26,False
+TR83,"Samsun, Tokat, Çorum, Amasya",TR,6.947,-1.448,0.005,15.0,26,False
+TRB1,"Malatya, Elazığ, Bingöl, Tunceli",TR,8.389,-0.006,-0.03,16.0,26,False
+TR10,İstanbul,TR,9.008,0.613,-0.102,17.0,26,False
+TR41,"Bursa, Eskişehir, Bilecik",TR,8.604,0.21,-0.124,18.0,26,False
+TR63,"Hatay, Kahramanmaraş, Osmaniye",TR,10.039,1.644,-0.151,19.0,26,False
+TRC3,"Mardin, Batman, Şırnak, Siirt",TR,10.023,1.629,-0.222,20.0,26,False
+TRB2,"Van, Muş, Bitlis, Hakkari",TR,11.553,3.159,-0.225,21.0,26,False
+TR21,"Tekirdağ, Edirne, Kırklareli",TR,7.644,-0.751,-0.261,22.0,26,False
+TRC1,"Gaziantep, Adıyaman, Kilis",TR,9.972,1.578,-0.283,23.0,26,False
+TR31,İzmir,TR,10.65,2.255,-0.304,24.0,26,False
+TR62,"Adana, Mersin",TR,9.76,1.365,-0.411,25.0,26,False
+TR81,"Zonguldak, Karabük, Bartın",TR,10.375,1.98,-0.488,26.0,26,False

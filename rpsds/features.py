@@ -72,7 +72,8 @@ def _country_total(df: pd.DataFrame, col: str) -> pd.Series:
 def neighbours(units: list[str]) -> pd.DataFrame:
     """Pairs of units whose full-resolution boundaries are within the tolerance."""
     poly = nuts.polygons()
-    geoms = [poly[u] for u in units]
+    # merged units of the stable mode are named "CODE1+CODE2": their territory is the union
+    geoms = [poly[u] if u in poly else shapely.union_all([poly[c] for c in u.split("+")]) for u in units]
     tree = STRtree(geoms)
     left, right = tree.query(geoms, predicate="dwithin", distance=NEIGHBOUR_TOLERANCE_M)
     pairs = {(units[i], units[j]) for i, j in zip(left, right) if i != j}

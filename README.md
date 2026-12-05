@@ -101,6 +101,19 @@ python -m rpsds.models
 
 Compares simple benchmarks (no change, persistence, mean reversion) with OLS, elastic net, random forest and gradient boosting, each on the raw target `y_rel` and on a scaled target (`y_rel` divided by a robust country scale, so volatile countries do not dominate training). Primary metric: within-country Spearman rank correlation. Validation: expanding window over test years 2013-2024 (hyperparameters tuned on 2008-2012) and leave-one-country-out. Results in `reports/models.md`; predictions in `data/processed/predictions_<mode>.csv.gz`.
 
+Step 6: interpretation, robustness and live ranking (about a minute; needs step 5 and
+`python -m rpsds.features --mode stable` for the stable-regions check):
+
+```
+python -m rpsds.interpret
+```
+
+- SHAP values of the final model (random forest, raw target): which features and feature groups drive the predictions.
+- Robustness of the random forest vs. the mean-reversion benchmark: without COVID years, EU-27 + EFTA only, without break years, two-year horizon, stable regions.
+- Live ranking: predicted change from the latest year to the next, relative to the country; the top 20% of each country are flagged. Saved as `reports/ranking_<year>.csv` with a map.
+
+Results in `reports/interpretation.md`.
+
 ## Building the presentation
 
 ```

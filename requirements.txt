@@ -3,3 +3,4 @@ requests>=2.31
 shapely>=2.0
 matplotlib>=3.8
 scikit-learn>=1.5
+shap>=0.45
