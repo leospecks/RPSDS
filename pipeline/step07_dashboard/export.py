@@ -13,7 +13,7 @@ Writes five small files to dashboard/data/:
   models.json       model settings for the specification panel: tuned hyperparameters, fixed
                     settings, training rows per year and the fitted mean-reversion coefficients
 
-Usage:  python -m rpsds.step07_dashboard   (run python -m rpsds.step05_models first)
+Usage:  python -m pipeline.step07_dashboard   (run python -m pipeline.step05_models first)
 """
 
 from __future__ import annotations
@@ -26,8 +26,8 @@ import pandas as pd
 import shapely
 from shapely.geometry import mapping, shape
 
-from rpsds.common.paths import INTERIM, PROCESSED, ROOT
-from rpsds.step05_models.models import (ID_COLS, MIN_REGIONS, MODELS, SHRINK_K, TARGET_COLS, WINSOR, CountryScale,
+from pipeline.common.paths import INTERIM, PROCESSED, ROOT
+from pipeline.step05_models.models import (ID_COLS, MIN_REGIONS, MODELS, SHRINK_K, TARGET_COLS, WINSOR, CountryScale,
                                         fit_predict, metrics)
 
 OUT = ROOT / "dashboard" / "data"

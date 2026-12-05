@@ -1,9 +1,9 @@
 """Step 1 of the pipeline: download all Eurostat datasets and build tidy tables.
 
 Usage (from the repository root):
-    python -m rpsds.step01_collect              # use cached raw files where present
-    python -m rpsds.step01_collect --refresh    # re-download everything from Eurostat
-    python -m rpsds.step01_collect --only lfst_r_lfu3rt nama_10r_2gdp
+    python -m pipeline.step01_collect              # use cached raw files where present
+    python -m pipeline.step01_collect --refresh    # re-download everything from Eurostat
+    python -m pipeline.step01_collect --only lfst_r_lfu3rt nama_10r_2gdp
 
 Outputs:
     data/raw/<code>.tsv.gz       full raw download (gitignored)
@@ -20,10 +20,10 @@ import json
 import sys
 from datetime import datetime, timezone
 
-from rpsds.common.paths import INTERIM, MANIFEST, ROOT
-from rpsds.step01_collect import eurostat
-from rpsds.step01_collect.coverage import write_coverage_report
-from rpsds.step01_collect.datasets import BY_CODE, DATASETS
+from pipeline.common.paths import INTERIM, MANIFEST, ROOT
+from pipeline.step01_collect import eurostat
+from pipeline.step01_collect.coverage import write_coverage_report
+from pipeline.step01_collect.datasets import BY_CODE, DATASETS
 
 
 def main(argv: list[str] | None = None) -> int:

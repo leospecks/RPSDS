@@ -17,8 +17,8 @@ import shapely
 from shapely.geometry import shape
 from shapely.geometry.base import BaseGeometry
 
-from rpsds.common.paths import RAW
-from rpsds.step01_collect.eurostat import _get
+from pipeline.common.paths import RAW
+from pipeline.step01_collect.eurostat import _get
 
 GISCO = "https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson"
 VERSIONS = [2003, 2006, 2010, 2013, 2016, 2021, 2024]

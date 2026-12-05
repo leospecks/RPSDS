@@ -9,7 +9,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 
-% Figures are produced by the pipeline (python -m rpsds.eda / models / interpret)
+% Figures are produced by the pipeline (python -m pipeline.step04_eda / step05_models / step06_interpret)
 \graphicspath{{../reports/figures/}}
 
 % ---------- colours (same as the proposal) ----------
@@ -123,7 +123,7 @@
         \item LFS and population features from year $t$
         \item GDP and sectors from $t-1$ (published $\approx$2 years later)
         \item Imputation, scaling, tuning only inside training folds
-        \item Reproducible: \code{python -m rpsds.<step>}
+        \item Reproducible: \code{python -m pipeline.<step>}
       \end{itemize}
     \end{column}
   \end{columns}

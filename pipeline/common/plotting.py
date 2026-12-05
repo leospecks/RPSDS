@@ -22,7 +22,7 @@ from matplotlib.path import Path as MplPath  # noqa: E402
 from shapely.geometry import shape  # noqa: E402
 from shapely.geometry.polygon import orient  # noqa: E402
 
-from rpsds.common.paths import PROCESSED, REPORTS  # noqa: E402
+from pipeline.common.paths import PROCESSED, REPORTS  # noqa: E402
 
 FIG = REPORTS / "figures"
 FIG.mkdir(parents=True, exist_ok=True)

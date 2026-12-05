@@ -25,7 +25,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Data (re-created by `python -m rpsds.fetch_data`; manifest.json is committed)
+# Data (re-created by `python -m pipeline.step01_collect`; manifest.json is committed)
 data/raw/
 data/interim/
 data/processed/

@@ -19,7 +19,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from rpsds.common.paths import RAW
+from pipeline.common.paths import RAW
 
 API = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1"
 TIMEOUT = 120
