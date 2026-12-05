@@ -93,6 +93,14 @@ python -m rpsds.eda
 
 Writes `reports/eda.md` with figures in `reports/figures/`: maps of unemployment, the target and how often regions are in the top 10%; developments over time; persistence and mean reversion; target distribution; feature coverage and correlations. Descriptive only; nothing is used to choose features or models.
 
+Step 5: benchmarks and machine learning models (several minutes):
+
+```
+python -m rpsds.models
+```
+
+Compares simple benchmarks (no change, persistence, mean reversion) with OLS, elastic net, random forest and gradient boosting, each on the raw target `y_rel` and on a scaled target (`y_rel` divided by a robust country scale, so volatile countries do not dominate training). Primary metric: within-country Spearman rank correlation. Validation: expanding window over test years 2013-2024 (hyperparameters tuned on 2008-2012) and leave-one-country-out. Results in `reports/models.md`; predictions in `data/processed/predictions_<mode>.csv.gz`.
+
 ## Building the presentation
 
 ```
