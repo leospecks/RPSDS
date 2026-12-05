@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional Unemployment Risk in Europe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12/dist/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 24px auto; max-width: 1200px; padding: 0 16px; color: #222; }
+  .cell { margin: 8px 0; }
+  .cell:empty { display: none; }
+  .error { color: #b00020; font-family: monospace; white-space: pre-wrap; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .maps svg { width: 100%; height: auto; display: block; cursor: grab; }
+  .tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid #444; padding: 6px 8px;
+         font: 11px/1.45 monospace; color: #222; max-width: 340px; display: none; z-index: 10; white-space: pre-wrap; }
+  .tip b { font-size: 12px; }
+  @media (max-width: 800px) { .maps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="figure"></div>
+
+<!--
+  Cells in Observable notation, run by the loader at the bottom (same set-up as an
+  Observable notebook). Data files are written by: python -m rpsds.step07_dashboard
+  Equations are rendered with KaTeX.
+  Open via a local web server (browsers block file:// data requests):
+      python -m http.server 8000 -d dashboard     ->  http://localhost:8000
+  The starting selection can be set in the URL, e.g.
+      ?year=2025&model=boosting&target=scaled&colour=rank&top=1
+-->
+<script type="text/plain" id="cells">
+// ---- CELL: title ----
+title = {
+  const div = document.createElement("div");
+  const h1 = div.appendChild(document.createElement("h1"));
+  h1.textContent = "Rising Unemployment in Europe's Regions";
+  h1.style.cssText = "font: 600 36px/1.2 monospace; margin: 0 0 4px; color: #222;";
+  const p = div.appendChild(document.createElement("p"));
+  p.textContent = "Predicted vs. actual change in each NUTS 2 region's unemployment rate over the next year, " +
+    "relative to its country (region's change minus the national change). Predictions are out of sample: " +
+    "each year's model only saw data available at the time.";
+  p.style.cssText = "font: 300 13px/1.5 monospace; margin: 0; color: #444; max-width: 900px;";
+  return div;
+}
+
+// ---- CELL: params ----
+params = new URLSearchParams(location.search)
+
+// ---- CELL: regions ----
+regions = d3.json("data/regions.geojson")
+
+// ---- CELL: countries ----
+countries = d3.json("data/countries.geojson")
+
+// ---- CELL: rows ----
+rows = d3.csv("data/predictions.csv", d3.autoType)
+
+// ---- CELL: metricRows ----
+metricRows = d3.csv("data/metrics.csv", d3.autoType)
+
+// ---- CELL: models ----
+models = new Map([
+  ["Random forest", "random_forest"],
+  ["Gradient boosting", "boosting"],
+  ["Elastic net", "elastic_net"],
+  ["OLS, all features", "ols"],
+  ["Mean reversion (benchmark)", "mean_reversion"],
+  ["Persistence (last year's change)", "persistence"]
+])
+
+// ---- CELL: latestYear ----
+latestYear = d3.max(rows, d => d.year)
+
+// ---- CELL: viewof year ----
+viewof year = Inputs.select(
+  new Map(d3.sort(new Set(rows.map(d => d.year)), d => -d.year).map(y =>
+    [`${y} → ${y + 1}${y === latestYear ? " (forecast)" : ""}`, y])),
+  {label: "Year", value: +(params.get("year") ?? latestYear - 1)})
+
+// ---- CELL: viewof model ----
+viewof model = Inputs.select(models, {label: "Model", value: params.get("model") ?? "random_forest"})
+
+// ---- CELL: viewof target ----
+viewof target = Inputs.select(new Map([
+  ["Relative change (pp)", "raw"],
+  ["Scaled by country volatility", "scaled"]
+]), {label: "Training target", value: params.get("target") ?? "raw"})
+
+// ---- CELL: viewof colourBy ----
+viewof colourBy = Inputs.radio(["Change in pp", "Rank within country"],
+  {label: "Shade by", value: params.get("colour") === "rank" ? "Rank within country" : "Change in pp"})
+
+// ---- CELL: viewof markTop ----
+viewof markTop = Inputs.toggle({label: "Outline top 20%", value: params.get("top") === "1"})
+
+// ---- CELL: column ----
+column = {
+  // Persistence is not trained, so it has no scaled variant: fall back to the raw one
+  const key = `${model}__${target}`;
+  return rows[0][key] !== undefined ? {key, fallback: false} : {key: `${model}__raw`, fallback: true};
+}
+
+// ---- CELL: selected ----
+selected = {
+  const data = rows.filter(d => d.year === year && d[column.key] !== null)
+    .map(d => ({...d, pred: d[column.key]}));
+  // rank within country: 1 = largest relative increase; percentile 0 (best) .. 1 (worst)
+  for (const [, group] of d3.group(data, d => d.country)) {
+    for (const field of ["pred", "actual"]) {
+      const valid = group.filter(d => d[field] !== null);
+      d3.sort(valid, d => -d[field]).forEach((d, i) => {
+        d[`${field}Rank`] = i + 1;
+        d[`${field}Pct`] = valid.length > 1 ? 1 - i / (valid.length - 1) : null;
+        d[`${field}Top`] = i < Math.ceil(0.2 * valid.length) && valid.length >= 5;
+      });
+      if (valid.length) group.forEach(d => (d.n = valid.length));
+    }
+  }
+  return new Map(data.map(d => [d.unit, d]));
+}
+
+// ---- CELL: accuracy ----
+accuracy = {
+  const pick = (m, v, y) => metricRows.find(d => d.model === m && d.variant === v && String(d.year) === String(y));
+  const [m, v] = column.key.split("__");
+  const forecast = year === latestYear;
+  const when = forecast ? "all" : year;
+  return {cur: pick(m, v, when), bench: pick("mean_reversion", "raw", when), forecast};
+}
+
+// ---- CELL: zoomState ----
+zoomState = ({transform: d3.zoomIdentity, country: null})
+
+// ---- CELL: shading ----
+shading = {
+  const byRank = colourBy === "Rank within country";
+  return {
+    byRank,
+    // signed distance from "no difference": pp, or rank percentile centred on the middle of the country
+    value: (d, field) => !d ? null : byRank ? (d[`${field}Pct`] == null ? null : d[`${field}Pct`] - 0.5) : d[field],
+    shade: d3.scaleQuantize(byRank ? [0, 0.5] : [0, 2], [0, 1, 2, 3, 4]),
+    labels: byRank ? ["MIDDLE", "MOST"] : ["0", "2+"],
+    unit: byRank ? "Rank within country" : "Change vs. country, pp",
+    pos: {name: "RED", text: "Worse than country", color: "#ff0803", scheme: d3.schemeReds[5]},
+    neg: {name: "BLUE", text: "Better than country", color: "#0000ff", scheme: d3.schemeBlues[5]}
+  };
+}
+
+// ---- CELL: chart ----
+chart = {
+  const width = 600, height = 520;
+  const top = 58;   // room for the title above the map
+  // Coordinates are already projected (ETRS89-LAEA, EPSG:3035, metres): no geographic projection needed
+  const box = {type: "Feature", geometry: {type: "Polygon", coordinates: [[[2.45e6, 1.35e6], [7.6e6, 1.35e6],
+    [7.6e6, 5.45e6], [2.45e6, 5.45e6], [2.45e6, 1.35e6]]]}};
+  const projection = d3.geoIdentity().reflectY(true).fitExtent([[0, top], [width, height - 6]], box);
+  const path = d3.geoPath(projection);
+
+  const noDataColor = "#eee";
+  const forecast = year === latestYear;
+  const fill = (d, field) => {
+    const v = shading.value(d, field);
+    if (v == null || Number.isNaN(v)) return noDataColor;
+    return (v >= 0 ? shading.pos : shading.neg).scheme[shading.shade(Math.abs(v))];
+  };
+  const pts = v => (v === null || v === undefined) ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : "±"}${Math.abs(v).toFixed(2)} pp`;
+  const modelName = [...models].find(([, v]) => v === column.key.split("__")[0])[0];
+
+  const root = document.createElement("div");
+  const grid = root.appendChild(document.createElement("div"));
+  grid.className = "maps";
+  const tip = root.appendChild(document.createElement("div"));
+  tip.className = "tip";
+
+  const panels = [];
+  const zoom = d3.zoom().scaleExtent([1, 12])
+      .translateExtent([[-width / 3, -height / 3], [width * 4 / 3, height * 4 / 3]])
+      .on("zoom", event => {
+        zoomState.transform = event.transform;
+        for (const p of panels) {
+          p.g.attr("transform", event.transform);
+          p.g.attr("stroke-width", 1 / event.transform.k);   // keep lines thin when zoomed, as in the example
+          p.svg.node().__zoom = event.transform;              // keep both maps' zoom state in sync
+        }
+      });
+
+  function zoomToCountry(code) {
+    // bounds of the country's regions inside the default view (leaves out e.g. the Canary Islands)
+    const inView = ([x, y]) => x >= 0 && x <= width && y >= top && y <= height;
+    let feats = regions.features.filter(f => f.properties.country === code);
+    const mainland = feats.filter(f => inView(path.centroid(f)));
+    if (mainland.length) feats = mainland;
+    if (!feats.length) return;
+    const [[x0, y0], [x1, y1]] = path.bounds({type: "FeatureCollection", features: feats});
+    const k = Math.min(12, 0.85 / Math.max((x1 - x0) / width, (y1 - y0) / (height - top)));
+    const t = d3.zoomIdentity.translate(width / 2, (height + top) / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    zoomState.country = code;
+    for (const p of panels) p.svg.transition().duration(750).call(zoom.transform, t);
+    showCountry();
+  }
+  function reset() {
+    zoomState.country = null;
+    for (const p of panels) p.svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity);
+    showCountry();
+  }
+  // COUNTRY NAME WITH A YELLOW HIGHLIGHT WHEN ZOOMED IN (as the state label in the example)
+  function showCountry() {
+    const c = countries.features.find(f => f.properties.country === zoomState.country);
+    for (const p of panels) {
+      p.countryText.attr("visibility", c ? "visible" : "hidden").text(c ? c.properties.name.toUpperCase() : "");
+      if (c) {
+        const b = p.countryText.node().getBBox();
+        p.countryLabel.attr("visibility", "visible").attr("x", b.x - 3).attr("y", b.y - 2)
+          .attr("width", b.width + 6).attr("height", b.height + 4);
+      } else p.countryLabel.attr("visibility", "hidden");
+      p.countryShade.attr("visibility", c ? "visible" : "hidden")
+        .attr("d", c ? path({type: "FeatureCollection", features: countries.features.filter(f => f !== c)}) : null);
+    }
+  }
+
+  function showTip(event, f) {
+    const d = selected.get(f.properties.unit);
+    const lines = [`<b>${f.properties.name}</b> (${f.properties.unit})`];
+    if (!d) {
+      lines.push(forecast ? "No data for this year" : "No prediction: one-region country or missing data");
+    } else {
+      const rank = r => (r ? `  rank ${r} of ${d.n} in ${d.country}` : "");
+      lines.push(`Predicted: ${pts(d.pred)}${rank(d.predRank)}`);
+      lines.push(forecast ? "Actual:    not published yet" : `Actual:    ${pts(d.actual)}${rank(d.actualRank)}`);
+      if (!forecast) lines.push(`Region ${pts(d.d_u_next)}, country ${pts(d.d_u_nat_next)}`);
+      if (d.u !== null) lines.push(`Unemployment ${year}: ${d.u.toFixed(1)}% (${pts(d.u_rel)} vs. country)`);
+      if (d.flag) lines.push(`Data note: ${d.flag} in the target year`);
+    }
+    tip.innerHTML = lines.join("\n");
+    tip.style.display = "block";
+    tip.style.left = `${Math.min(event.clientX + 14, window.innerWidth - 360)}px`;
+    tip.style.top = `${event.clientY + 14}px`;
+    for (const p of panels) p.hover.attr("d", path(f)).attr("visibility", "visible");
+  }
+  function hideTip() {
+    tip.style.display = "none";
+    for (const p of panels) p.hover.attr("visibility", "hidden");
+  }
+
+  for (const field of ["pred", "actual"]) {
+    const svg = d3.select(grid).append("svg")
+        .attr("viewBox", [0, 0, width, height])
+        .attr("role", "img")
+        .attr("aria-label", `${field === "pred" ? "Predicted" : "Actual"} change map`);
+
+    //BACKGROUND MADE WHITE (click to reset the zoom)
+    svg.append("rect")
+      .attr("width", "100%")
+      .attr("height", "100%")
+      .attr("fill", "white")
+      .on("click", reset);
+
+    const g = svg.append("g");
+
+    // REGION FILLS
+    g.append("g")
+        .attr("cursor", "pointer")
+      .selectAll("path")
+      .data(regions.features)
+      .join("path")
+        .attr("d", path)
+        .attr("fill", f => fill(selected.get(f.properties.unit), field))
+        .on("mousemove", showTip)
+        .on("mouseleave", hideTip)
+        .on("click", (event, f) => { event.stopPropagation(); zoomToCountry(f.properties.country); });
+
+    // OTHER COUNTRIES GREYED OUT WHEN ZOOMED TO ONE
+    const countryShade = g.append("path")
+        .attr("fill", "gray")
+        .attr("fill-opacity", 0.35)
+        .attr("pointer-events", "none")
+        .attr("visibility", "hidden");
+
+    // REGION LEVEL PATH
+    g.append("path")
+        .datum({type: "FeatureCollection", features: regions.features})
+        .attr("fill", "none")
+        .attr("stroke", "gray")
+        .attr("stroke-opacity", 0.6)
+        .attr("stroke-linejoin", "round")
+        .attr("stroke-width", 0.2)
+        .attr("pointer-events", "none")
+        .attr("d", path);
+
+    // COUNTRY LEVEL PATH
+    g.append("path")
+        .datum(countries)
+        .attr("fill", "none")
+        .attr("stroke", "black")
+        .attr("stroke-opacity", 0.5)
+        .attr("stroke-linejoin", "round")
+        .attr("stroke-width", 0.5)
+        .attr("pointer-events", "none")
+        .attr("d", path);
+
+    // TOP 20% PER COUNTRY
+    if (markTop) {
+      g.append("g")
+          .attr("fill", "none")
+          .attr("stroke", "black")
+          .attr("stroke-width", 1.4)
+          .attr("stroke-linejoin", "round")
+          .attr("pointer-events", "none")
+        .selectAll("path")
+        .data(regions.features.filter(f => selected.get(f.properties.unit)?.[`${field}Top`]))
+        .join("path")
+          .attr("d", path);
+    }
+
+    // HOVERED REGION, highlighted on both maps
+    const hover = g.append("path")
+        .attr("fill", "none")
+        .attr("stroke", "black")
+        .attr("stroke-width", 2)
+        .attr("pointer-events", "none")
+        .attr("visibility", "hidden");
+
+    // WHITE PANELS BEHIND THE TITLE AND THE LEGEND, so they stay readable when zoomed in
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", width).attr("height", top - 4)
+      .attr("fill", "white").attr("fill-opacity", 0.85).attr("pointer-events", "none");
+    svg.append("rect").attr("x", width - 158).attr("y", top + 18).attr("width", 158).attr("height", 260)
+      .attr("fill", "white").attr("fill-opacity", 0.85).attr("pointer-events", "none");
+
+    // TITLE: PREDICTED OR ACTUAL, AND WHICH YEARS
+    const titleText = svg.append("text")
+      .text(`${field === "pred" ? "PREDICTED" : "ACTUAL"} ${year} → ${year + 1}`)
+      .attr("x", 12)
+      .attr("y", 24)
+      .style("font-family", "monospace")
+      .style("font-size", 20)
+      .attr("font-weight", 600)
+      .style("fill", "#222")
+      .attr("stroke", "white")
+      .attr("stroke-width", 4)
+      .attr("paint-order", "stroke");
+
+    const fmt = d3.format(".2f"), pct = d3.format(".0%");
+    const subtitle = field === "pred"
+      ? [`${modelName}${column.key.endsWith("scaled") ? ", scaled target" : ""}${column.fallback ? " (no scaled variant)" : ""}`,
+         `Rank corr. within countries ${fmt(accuracy.cur.within_spearman)} (benchmark ${fmt(accuracy.bench.within_spearman)})` +
+         `${accuracy.forecast ? ", all test years" : ""}; top 20% hit ${pct(accuracy.cur.prec_top20_within)}`]
+      : forecast
+        ? ["Not published yet", `Eurostat releases ${year + 1} data in spring ${year + 2}`]
+        : ["Eurostat Labour Force Survey", "Region's change minus the national change"];
+    subtitle.forEach((line, i) => titleText.append("tspan")
+      .text(line)
+      .attr("x", 12)
+      .attr("dy", i === 0 ? "1.4em" : "1.3em")
+      .style("font-size", 12)
+      .attr("font-weight", 300)
+      .style("fill", "#444"));
+
+    // TEXTS FOR THE TWO COLOURS --- TOP RIGHT
+    [shading.pos, shading.neg].forEach((side, i) => {
+      const t = svg.append("text")
+        .text(`${side.name} REGIONS`)
+        .attr("x", width - 150)
+        .attr("y", 96 + i * 42)
+        .style("font-family", "monospace")
+        .style("font-size", 14)
+        .attr("font-weight", 600)
+        .style("fill", side.color);
+      t.append("tspan")
+        .text(side.text)
+        .attr("x", width - 150)
+        .attr("dy", "1.3em")
+        .style("font-size", 12)
+        .attr("font-weight", 300)
+        .style("fill", "#444");
+    });
+
+    // LEGEND: SHADE SWATCHES --- RIGHT, BELOW THE COLOUR TEXTS (empty area east of the data)
+    const lx = width - 150, ly = 186;
+    const swatches = svg.append("g").attr("transform", `translate(${lx},${ly})`);
+    [shading.pos.scheme, shading.neg.scheme].forEach((scheme, row) => {
+      swatches.selectAll(null)
+        .data(scheme)
+        .join("rect")
+          .attr("x", (d, i) => i * 22)
+          .attr("y", row * 14)
+          .attr("width", 20)
+          .attr("height", 12)
+          .attr("fill", d => d);
+    });
+    swatches.append("text").attr("y", 40).style("font-family", "monospace").style("font-size", 10)
+      .style("fill", "#444").text(shading.labels[0]);
+    swatches.append("text").attr("x", 5 * 22 - 2).attr("y", 40).attr("text-anchor", "end")
+      .style("font-family", "monospace").style("font-size", 10).style("fill", "#444").text(shading.labels[1]);
+    const shadeText = swatches.append("text")
+      .text("SHADE = ")
+      .attr("x", 0)
+      .attr("y", 62)
+      .style("font-family", "monospace")
+      .style("font-size", 12)
+      .attr("font-weight", 600)
+      .style("fill", "#444");
+    shadeText.append("tspan").text(shading.unit).attr("x", 0).attr("dy", "1.3em").attr("font-weight", 300);
+    swatches.append("rect").attr("x", 0).attr("y", 92).attr("width", 12).attr("height", 12).attr("fill", noDataColor);
+    swatches.append("text").attr("x", 18).attr("y", 102).style("font-family", "monospace").style("font-size", 10)
+      .style("fill", "#444").text("NO DATA");
+    if (markTop) {
+      swatches.append("rect").attr("x", 0).attr("y", 110).attr("width", 12).attr("height", 12)
+        .attr("fill", "white").attr("stroke", "black").attr("stroke-width", 1.4);
+      swatches.append("text").attr("x", 18).attr("y", 120).style("font-family", "monospace").style("font-size", 10)
+        .style("fill", "#444").text("TOP 20% IN COUNTRY");
+    }
+
+    // MESSAGE WHEN THERE IS NOTHING TO SHOW (the actual values of the forecast year)
+    if (field === "actual" && forecast) {
+      svg.append("text")
+        .text(`Actual ${year + 1} values are not known yet.`)
+        .attr("x", (width - 158) / 2)
+        .attr("y", height / 2)
+        .attr("text-anchor", "middle")
+        .style("font-family", "monospace")
+        .style("font-size", 15)
+        .attr("font-weight", 600)
+        .style("fill", "#444")
+        .attr("stroke", "white")
+        .attr("stroke-width", 4)
+        .attr("paint-order", "stroke");
+    }
+
+    // COUNTRY TEXT (shown when zoomed in), with its yellow label behind
+    const countryLabel = svg.append("rect")
+        .attr("fill", "yellow")
+        .attr("fill-opacity", 0.3)
+        .attr("visibility", "hidden");
+    const countryText = svg.append("text")
+        .attr("x", 12)
+        .attr("y", height - 110)
+        .attr("font-family", "Helvetica")
+        .attr("font-size", 24)
+        .attr("font-weight", "bold")
+        .attr("fill", "black")
+        .attr("visibility", "hidden");
+
+    svg.call(zoom).on("dblclick.zoom", null);
+    panels.push({svg, g, hover, countryText, countryLabel, countryShade});
+  }
+  // keep the zoom (and the selected country) when a drop-down changes
+  for (const p of panels) p.svg.call(zoom.transform, zoomState.transform);
+  showCountry();
+  return root;
+}
+
+// ---- CELL: spec ----
+spec = d3.json("data/models.json")
+
+// ---- CELL: specification ----
+specification = {
+  // MODEL SPECIFICATION OF THE SELECTED MODEL, written out with LaTeX (rendered by KaTeX)
+  const tex = (s, display = true) => katex.renderToString(s, {displayMode: display, throwOnError: false});
+  const [m, v] = column.key.split("__");
+  const scaled = v === "scaled";
+  const pr = spec.params[column.key] ?? {};
+  const fx = spec.fixed;
+  const forecast = year === latestYear;
+  const n = spec.n_train[String(year)];
+  const num = x => d3.format(",")(x);
+  const signed = x => (x < 0 ? String.raw`-\,` : "+\\,") + Math.abs(x).toFixed(4);
+  const yT = scaled ? String.raw`\tilde y^{w}_{r,s+1}` : String.raw`y^{w}_{r,s+1}`;
+  const yHat = scaled ? String.raw`\hat f(x_{r,t})` : String.raw`\hat y_{r,t+1}`;
+  const sumT = String.raw`\sum_{(r,s)\in\mathcal{T}_t}`;
+
+  const models = {
+    persistence: {
+      name: "Persistence",
+      model: String.raw`\hat y_{r,t+1} = y_{r,t} = (u_{r,t}-u_{r,t-1}) - (u_{c,t}-u_{c,t-1})`,
+      estimation: [String.raw`\text{No parameters: last year's relative change is carried forward.}`],
+      note: "A naive benchmark; it does worse than chance because relative changes tend to reverse."
+    },
+    mean_reversion: {
+      name: "Mean reversion (benchmark)",
+      model: String.raw`${yHat} = \alpha + \beta\,(u_{r,t} - u_{c,t})`,
+      estimation: [String.raw`(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\ ${sumT}\big(${yT} - \alpha - \beta\,(u_{r,s}-u_{c,s})\big)^2`],
+      fitted: (() => {
+        const f = spec.mean_reversion[v][String(year)];
+        return String.raw`\text{fitted: }\ ${yHat} = ${f.alpha.toFixed(4)} ${signed(f.beta)}\,(u_{r,t}-u_{c,t})`;
+      })(),
+      note: (() => {
+        const f = spec.mean_reversion[v][String(year)];
+        return `A region 1 pp above its national rate is predicted to change by ${f.beta.toFixed(3)} ` +
+          `${scaled ? "scaled units" : "pp"} relative to its country: regions drift back towards the national rate.`;
+      })()
+    },
+    ols: {
+      name: "OLS, all features",
+      model: String.raw`${yHat} = \alpha + \sum_{k=1}^{K}\beta_k\,\tilde x_{k,r,t},\qquad K = ${fx.n_features}\ \text{features (+ missing indicators)}`,
+      estimation: [String.raw`(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\ ${sumT}\big(${yT} - \alpha - \beta^{\top}\tilde x_{r,s}\big)^2`,
+        String.raw`\tilde x_{k} = (x_k - \bar x_k)/s_k \quad\text{after median imputation (training rows)}`],
+      note: "All features enter linearly; with many correlated features the coefficients are noisy."
+    },
+    elastic_net: {
+      name: "Elastic net",
+      model: String.raw`${yHat} = \alpha + \sum_{k=1}^{K}\beta_k\,\tilde x_{k,r,t},\qquad K = ${fx.n_features}`,
+      estimation: [String.raw`(\hat\alpha,\hat\beta) = \arg\min_{\alpha,\beta}\ \frac{1}{2n}${sumT}\big(${yT} - \alpha - \beta^{\top}\tilde x_{r,s}\big)^2 + \lambda\Big(\rho\,\lVert\beta\rVert_1 + \frac{1-\rho}{2}\lVert\beta\rVert_2^2\Big)`,
+        String.raw`\lambda = ${pr.alpha},\quad \rho = ${pr.l1_ratio}\quad\text{(tuned on 2008--2012)}`,
+        String.raw`\tilde x_{k} = (x_k - \bar x_k)/s_k \quad\text{after median imputation (training rows)}`],
+      note: "The penalty shrinks coefficients towards zero and sets some exactly to zero (feature selection)."
+    },
+    random_forest: {
+      name: "Random forest",
+      model: String.raw`${yHat} = \frac{1}{B}\sum_{b=1}^{B} T_b(x_{r,t}),\qquad B = ${fx.trees}`,
+      estimation: [String.raw`T_b:\ \text{regression tree on a bootstrap sample of } \mathcal{T}_t,\ \text{splits minimise } \textstyle\sum (${yT} - \bar y_{\text{leaf}})^2`,
+        String.raw`\text{features tried per split} = \lfloor ${pr.max_features}\cdot K\rfloor = ${Math.floor(pr.max_features * fx.n_features)},\quad \text{min. leaf size} = ${pr.min_samples_leaf},\quad \text{depth} = ${pr.max_depth ?? String.raw`\infty`}`],
+      note: "Averaging many decorrelated trees captures thresholds and interactions; missing values are routed within the trees."
+    },
+    boosting: {
+      name: "Gradient boosting",
+      model: String.raw`${yHat} = F_M(x_{r,t}),\qquad F_m(x) = F_{m-1}(x) + \nu\,h_m(x),\quad m = 1,\dots,M`,
+      estimation: [String.raw`h_m = \arg\min_{h}\ ${sumT}\big(g_{r,s} - h(x_{r,s})\big)^2,\qquad g_{r,s} = -\frac{\partial L\big(${yT},F\big)}{\partial F}\Big|_{F=F_{m-1}(x_{r,s})}`,
+        pr.loss === "absolute_error"
+          ? String.raw`L(y,F) = \lvert y - F\rvert,\quad F_0 = \operatorname{median}(y)`
+          : String.raw`L(y,F) = \tfrac12 (y - F)^2,\quad F_0 = \bar y`,
+        String.raw`M = ${fx.boosting_iterations},\ \nu = ${fx.learning_rate},\ \text{max. leaves} = ${pr.max_leaf_nodes},\ \text{min. leaf size} = ${pr.min_samples_leaf},\ \lambda_{L2} = ${pr.l2_regularization}`],
+      note: "Trees are added one at a time, each correcting the errors of the current ensemble (histogram-based, as in LightGBM)."
+    }
+  };
+  const mod = models[m];
+
+  const div = document.createElement("div");
+  div.style.cssText = "font: 13px/1.5 monospace; color: #222; margin-top: 18px; border-top: 1px solid #ddd; padding-top: 10px;";
+  const block = (heading, html) => `<div style="margin: 0 0 10px">
+      <div style="font-weight: 600; font-size: 12px; color: #444; letter-spacing: .04em">${heading}</div>${html}</div>`;
+  const left =
+    block("TARGET", tex(String.raw`y_{r,t+1} = (u_{r,t+1} - u_{r,t}) - (u_{c,t+1} - u_{c,t})`) +
+      `<div style="font-size: 11px; color: #666">u: unemployment rate 15–74 (%), r: region, c: its country, t: origin year.
+       Features x<sub>r,t</sub> use data published by the end of year t (LFS and population for t, GDP and sectors for t−1).</div>`) +
+    block(`MODEL: ${mod.name.toUpperCase()}`, tex(mod.model) + (scaled && m !== "persistence"
+      ? tex(String.raw`\hat y_{r,t+1} = \sigma_{c(r)}\,\hat f(x_{r,t})`) : "") +
+      (mod.fitted ? tex(mod.fitted) : "") +
+      `<div style="font-size: 11px; color: #666">${mod.note}</div>`);
+  const right =
+    block("ESTIMATION", mod.estimation.map(e => tex(e)).join("")) +
+    (scaled && m !== "persistence" ? block("SCALED TARGET",
+      tex(String.raw`\tilde y_{r,s+1} = \frac{y_{r,s+1}}{\sigma_{c(r)}},\qquad \sigma_c = \sqrt{\frac{n_c\,\hat s_c^{\,2} + K_0\,\hat s^{\,2}}{n_c + K_0}},\quad K_0 = ${fx.shrink_k}`) +
+      tex(String.raw`\hat s_c = 1.4826\cdot\operatorname{median}_{(r,s):\,c(r)=c}\big\lvert y_{r,s+1} - \operatorname{median}_c(y)\big\rvert`) +
+      `<div style="font-size: 11px; color: #666">Robust (MAD) volatility of country c in the training rows, shrunk towards the pooled
+       volatility ŝ; volatile countries get less weight in training.</div>`) : "") +
+    block("TRAINING SAMPLE", tex(String.raw`\mathcal{T}_t = \{(r,s):\ s \le t-1\},\qquad n = ${num(n)}\ \text{region-years}`) +
+      tex(String.raw`y^{w} = \min\!\big(\max(y,\ q_{${fx.winsor[0]}}),\ q_{${fx.winsor[1]}}\big)`) +
+      `<div style="font-size: 11px; color: #666">${forecast
+        ? `Forecast: fitted on all ${num(n)} region-years with a known outcome.`
+        : `Expanding window: only outcomes known by the end of ${year}.`}
+       Target winsorised at its 1st and 99th percentile within the training sample.
+       ${m === "persistence" ? "" : "Hyperparameters tuned once on the 2008–2012 targets."}</div>`);
+  div.innerHTML = `<div style="font-weight: 600; font-size: 15px; margin-bottom: 6px">MODEL SPECIFICATION</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+      <div>${left}</div><div>${right}</div></div>`;
+  return div;
+}
+
+// ---- CELL: footnote ----
+footnote = {
+  const p = document.createElement("p");
+  p.style.cssText = "font: 10px/1.5 monospace; color: #777; margin: 4px 0 0; max-width: 1100px;";
+  p.textContent = "Source: Eurostat regional labour market statistics and regional accounts; boundaries " +
+    "© EuroGeographics (GISCO). Shade is capped at 2 pp; predictions vary less than actual changes, so " +
+    "'Rank within country' is the fairer visual comparison and is what the models are evaluated on. The scaled " +
+    "target divides the change by a robust country volatility during training; predictions are converted back to " +
+    "pp, so the actual values are the same for both targets. One-region countries have no relative change (no data). " +
+    "Hover a region for details, scroll to zoom, click a region to zoom to its country, click the background to reset.";
+  return p;
+}
+</script>
+
+<!-- ============================================================================
+  LOADER: runs the cells above reactively with the Observable runtime and
+  parser, with D3, Inputs and KaTeX loaded as ES modules from a CDN.
+============================================================================= -->
+<script type="module">
+import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7/+esm";
+import * as Inputs from "https://cdn.jsdelivr.net/npm/@observablehq/inputs@0.12/+esm";
+import {Runtime} from "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm";
+import {parseCell} from "https://cdn.jsdelivr.net/npm/@observablehq/parser@6/+esm";
+import katex from "https://cdn.jsdelivr.net/npm/katex@0.16.11/+esm";
+
+const builtins = {d3: () => d3, Inputs: () => Inputs, katex: () => katex};
+const runtime = new Runtime(builtins);
+const main = runtime.module();
+const root = document.querySelector("#figure");
+
+if (location.protocol === "file:") {
+  root.innerHTML = `<p class="error">Open this page through a local web server, e.g.
+  python -m http.server 8000 -d dashboard   and then http://localhost:8000
+(browsers block loading the data files from file://).</p>`;
+}
+
+// Split the text block into cells on the "// ---- CELL: name ----" markers.
+const source = document.querySelector("#cells").textContent;
+const cells = source.split(/^\/\/ ---- CELL: .* ----$/m).map(s => s.trim()).filter(Boolean);
+
+// Turns an <input>-like element into a stream of values (what Observable's viewof does).
+function* inputValue(element) {
+  let resolve = null, pending = false;
+  const onInput = () => { if (resolve) { resolve(element.value); resolve = null; } else pending = true; };
+  element.addEventListener("input", onInput);
+  try {
+    yield element.value;
+    while (true) {
+      if (pending) { pending = false; yield element.value; }
+      else yield new Promise(r => (resolve = r));
+    }
+  } finally {
+    element.removeEventListener("input", onInput);
+  }
+}
+
+// Shows a cell's value only if it is a DOM element (controls and the chart).
+function observer(name) {
+  const div = root.appendChild(document.createElement("div"));
+  div.className = "cell";
+  return {
+    fulfilled(value) { div.replaceChildren(...(value instanceof Node ? [value] : [])); },
+    rejected(error) { div.className = "cell error"; div.textContent = `${name}: ${error.message ?? error}`; console.error(name, error); }
+  };
+}
+
+const AsyncFunction = (async () => {}).constructor;
+for (const text of cells) {
+  const cell = parseCell(text);
+  const isView = cell.id?.type === "ViewExpression";
+  const name = isView ? cell.id.id.name : cell.id?.name;
+  const inputs = [...new Set(cell.references.map(r => r.name))];
+  const body = cell.body.type === "BlockStatement"
+    ? text.slice(cell.body.start + 1, cell.body.end - 1)
+    : `return (${text.slice(cell.body.start, cell.body.end)});`;
+  const fn = new (cell.async ? AsyncFunction : Function)(...inputs, body);
+  if (isView) {
+    main.variable(observer(`viewof ${name}`)).define(`viewof ${name}`, inputs, fn);
+    main.variable(true).define(name, [`viewof ${name}`], inputValue);
+  } else {
+    main.variable(observer(name)).define(name, inputs, fn);
+  }
+}
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ import time
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--from", dest="start", type=int, default=1, choices=range(1, 7), help="first step to run")
+    ap.add_argument("--from", dest="start", type=int, default=1, choices=range(1, 8), help="first step to run")
     ap.add_argument("--refresh", action="store_true", help="re-download Eurostat data in step 1")
     args = ap.parse_args(argv)
 
@@ -47,8 +47,12 @@ def main(argv: list[str] | None = None) -> int:
         from rpsds.step06_interpret.interpret import main as run
         return run()
 
+    def step7():
+        from rpsds.step07_dashboard.export import main as run
+        return run()
+
     steps = [("Collect", step1), ("Harmonise", step2), ("Features", step3), ("Explore", step4),
-             ("Models", step5), ("Interpret", step6)]
+             ("Models", step5), ("Interpret", step6), ("Dashboard data", step7)]
     for i, (name, run) in enumerate(steps, start=1):
         if i < args.start:
             continue

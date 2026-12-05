@@ -1,0 +1,176 @@
+{
+ "fixed": {
+  "trees": 200,
+  "boosting_iterations": 200,
+  "learning_rate": 0.05,
+  "winsor": [
+   0.01,
+   0.99
+  ],
+  "shrink_k": 20,
+  "min_regions": 5,
+  "n_features": 41
+ },
+ "n_train": {
+  "2013": 3432,
+  "2014": 3742,
+  "2015": 4052,
+  "2016": 4362,
+  "2017": 4679,
+  "2018": 4996,
+  "2019": 5312,
+  "2020": 5582,
+  "2021": 5851,
+  "2022": 6126,
+  "2023": 6401,
+  "2024": 6678,
+  "2025": 6957
+ },
+ "params": {
+  "persistence__raw": {},
+  "mean_reversion__raw": {},
+  "mean_reversion__scaled": {},
+  "ols__raw": {},
+  "ols__scaled": {},
+  "elastic_net__raw": {
+   "alpha": 0.01,
+   "l1_ratio": 0.5
+  },
+  "elastic_net__scaled": {
+   "alpha": 0.003,
+   "l1_ratio": 0.5
+  },
+  "random_forest__raw": {
+   "max_depth": null,
+   "min_samples_leaf": 30,
+   "max_features": 0.66
+  },
+  "random_forest__scaled": {
+   "max_depth": null,
+   "min_samples_leaf": 10,
+   "max_features": 0.66
+  },
+  "boosting__raw": {
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 60,
+   "l2_regularization": 0.0,
+   "loss": "absolute_error"
+  },
+  "boosting__scaled": {
+   "max_leaf_nodes": 15,
+   "min_samples_leaf": 20,
+   "l2_regularization": 0.0,
+   "loss": "absolute_error"
+  }
+ },
+ "mean_reversion": {
+  "raw": {
+   "2013": {
+    "alpha": -0.0001,
+    "beta": -0.0575
+   },
+   "2014": {
+    "alpha": -0.0,
+    "beta": -0.0582
+   },
+   "2015": {
+    "alpha": 0.0008,
+    "beta": -0.058
+   },
+   "2016": {
+    "alpha": 0.0022,
+    "beta": -0.0552
+   },
+   "2017": {
+    "alpha": 0.0033,
+    "beta": -0.0553
+   },
+   "2018": {
+    "alpha": 0.0058,
+    "beta": -0.0544
+   },
+   "2019": {
+    "alpha": 0.0067,
+    "beta": -0.0544
+   },
+   "2020": {
+    "alpha": 0.0042,
+    "beta": -0.0576
+   },
+   "2021": {
+    "alpha": 0.0079,
+    "beta": -0.0582
+   },
+   "2022": {
+    "alpha": 0.0103,
+    "beta": -0.06
+   },
+   "2023": {
+    "alpha": 0.0086,
+    "beta": -0.0587
+   },
+   "2024": {
+    "alpha": 0.0073,
+    "beta": -0.0598
+   },
+   "2025": {
+    "alpha": 0.0056,
+    "beta": -0.0617
+   }
+  },
+  "scaled": {
+   "2013": {
+    "alpha": -0.0011,
+    "beta": -0.0716
+   },
+   "2014": {
+    "alpha": 0.0001,
+    "beta": -0.073
+   },
+   "2015": {
+    "alpha": 0.0018,
+    "beta": -0.0733
+   },
+   "2016": {
+    "alpha": 0.0028,
+    "beta": -0.0707
+   },
+   "2017": {
+    "alpha": 0.0036,
+    "beta": -0.0712
+   },
+   "2018": {
+    "alpha": 0.006,
+    "beta": -0.0705
+   },
+   "2019": {
+    "alpha": 0.0077,
+    "beta": -0.071
+   },
+   "2020": {
+    "alpha": 0.0036,
+    "beta": -0.0736
+   },
+   "2021": {
+    "alpha": 0.0052,
+    "beta": -0.0729
+   },
+   "2022": {
+    "alpha": 0.0077,
+    "beta": -0.0752
+   },
+   "2023": {
+    "alpha": 0.0071,
+    "beta": -0.0744
+   },
+   "2024": {
+    "alpha": 0.0064,
+    "beta": -0.0756
+   },
+   "2025": {
+    "alpha": 0.0048,
+    "beta": -0.0782
+   }
+  }
+ }
+}

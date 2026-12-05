@@ -7,6 +7,7 @@ We test whether regional labour market and economic indicators can predict which
 ## Contents
 
 - `proposal/`: proposal presentation (LaTeX Beamer source and compiled PDF)
+- `dashboard/`: interactive map dashboard (predicted vs. actual values per year, model and target)
 - `final/`: final presentation (LaTeX Beamer source and compiled PDF; uses the figures in `reports/figures/`)
 - `rpsds/`: Python code for the data pipeline, one subfolder per step:
 
@@ -19,6 +20,7 @@ rpsds/
   step04_eda/        eda.py
   step05_models/     models.py
   step06_interpret/  interpret.py
+  step07_dashboard/  export.py (data for the dashboard)
   run_all.py         runs all steps in order
 ```
 - `data/manifest.json`: record of the downloaded datasets (retrieval time, checksums, row counts)
@@ -133,6 +135,20 @@ python -m rpsds.step06_interpret
 - Live ranking: predicted change from the latest year to the next, relative to the country; the top 20% of each country are flagged. Saved as `reports/06_ranking_<year>.csv` with a map.
 
 Results in `reports/06_interpretation.md`.
+
+Step 7: export the data for the interactive dashboard (about 15 seconds; needs step 5):
+
+```
+python -m rpsds.step07_dashboard
+```
+
+Writes `dashboard/data/` (region and country boundaries, predictions of every model and target variant for the test years 2013-2024 plus a forecast for the latest year, accuracy per year, model settings). To open the dashboard, start a local web server (browsers block loading data files from `file://`):
+
+```
+python -m http.server 8000 -d dashboard
+```
+
+and go to http://localhost:8000. Drop-downs select the year, model and training target; the left map shows the predicted and the right map the actual change relative to the country, on the same colour scale. Hover a region for details, scroll to zoom, click a region to zoom to its country. Below the maps, the specification of the selected model is written out as equations (target, model, estimation objective with the tuned hyperparameters, scaled target, training sample of the selected year; for the mean-reversion benchmark also the fitted coefficients). The starting view can be set in the URL, e.g. `?year=2025&model=boosting&target=scaled&colour=rank&top=1`.
 
 ## Building the presentations
 
