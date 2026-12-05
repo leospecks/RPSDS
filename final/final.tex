@@ -1,0 +1,434 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none]{metropolis}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% Figures are produced by the pipeline (python -m rpsds.eda / models / interpret)
+\graphicspath{{../reports/figures/}}
+
+% ---------- colours (same as the proposal) ----------
+\definecolor{eublue}{HTML}{1F3A68}
+\definecolor{accent}{HTML}{D9822B}
+\definecolor{softgrey}{HTML}{EEF1F5}
+\definecolor{good}{HTML}{006C10}
+\setbeamercolor{title}{fg=eublue}
+\setbeamercolor{frametitle}{bg=eublue}
+\setbeamercolor{progress bar}{fg=accent}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{block title}{bg=eublue!15,fg=eublue}
+\setbeamercolor{block body}{bg=softgrey}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Which European Regions Are at Risk of Rising Unemployment?}
+\subtitle{Predicting regional labour market deterioration with machine learning}
+\author{Isabella, Marie \& Leo}
+\date{January 2027}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================
+\begin{frame}{In one slide}
+  \begin{block}{Question}
+    Can regional indicators predict \alert{which regions of a country} will see the largest rise in unemployment over the next year?
+  \end{block}
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{What we did}
+      \begin{itemize}\small
+        \item 331 European NUTS-2 regions, 2000--2025, 27 countries with a target
+        \item Harmonised 7 NUTS versions into one panel
+        \item 41 features, 7 models, strictly out-of-sample
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{What we found}
+      \begin{itemize}\small
+        \item A \alert{one-variable mean-reversion rule} is a strong benchmark
+        \item A \alert{random forest} beats it modestly but consistently (9 of 12 years)
+        \item Flags are right \alert{36\%} of the time vs.\ 20\% by chance
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Question \& Data}
+
+\begin{frame}{Research question and target}
+  \textbf{Policy problem:} retraining programmes, ESF+ and the Just Transition Fund must decide \alert{where} to act, ideally before unemployment rises.
+
+  \vspace{0.5em}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Why relative to the country?}\\[0.2em]
+      \small Country-by-year effects explain \alert{55\%} of the variance of a region's one-year change. National shocks cannot be foreseen from regional data, so we remove them:
+      \[
+        y_{r,t+1} = \Delta u_{r,t+1} - \Delta u_{c(r),t+1}
+      \]
+      ``Which regions will do \emph{worse than the rest of their country}?''
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Target details}
+        \small
+        \begin{itemize}
+          \item $u$: unemployment rate 15--74 (LFS)
+          \item Forecast made after LFS year $t$ is published
+          \item One-region countries excluded (target = rounding noise)
+          \item 6{,}957 region-years with a target
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Data pipeline}
+  \centering
+  \begin{tikzpicture}[
+      node distance=0.22cm,
+      box/.style={rectangle, rounded corners=3pt, draw=eublue, fill=eublue!8, thick, align=center,
+                  minimum height=1.25cm, text width=1.72cm, font=\scriptsize},
+      arr/.style={-{Stealth[length=2.5mm]}, thick, accent}]
+    \node[box] (a) {\textbf{1. Collect}\\9 Eurostat datasets\\via API};
+    \node[box, right=of a] (b) {\textbf{2. Regions}\\7 NUTS versions\\$\to$ 331 regions};
+    \node[box, right=of b] (c) {\textbf{3. Features}\\41 features,\\publication lags};
+    \node[box, right=of c] (d) {\textbf{4. Explore}\\maps, signal,\\volatility};
+    \node[box, right=of d] (e) {\textbf{5. Models}\\7 models,\\2 validations};
+    \node[box, right=of e] (f) {\textbf{6. Interpret}\\SHAP, robustness,\\2026 ranking};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+  \end{tikzpicture}
+
+  \vspace{0.2em}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Sources}
+      \begin{itemize}\footnotesize
+        \item Regional LFS: unemployment by age and education, long-term unemployment, active population
+        \item Regional accounts: GDP, employment by sector
+        \item Population by age; GISCO boundaries for all NUTS versions
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{No look-ahead}
+      \begin{itemize}\footnotesize
+        \item LFS and population features from year $t$
+        \item GDP and sectors from $t-1$ (published $\approx$2 years later)
+        \item Imputation, scaling, tuning only inside training folds
+        \item Reproducible: \code{python -m rpsds.<step>}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Harmonising regional boundaries}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Problem:} Eurostat publishes older years in older NUTS versions, e.g.\ Hungary: HU10 until 2012, then HU11 (Budapest) + HU12 (Pest).
+
+      \vspace{0.5em}
+      \textbf{Solution:} overlap the official boundaries of all versions (2003--2024)
+      \begin{itemize}\small
+        \item 14 groups of linked codes, all known reforms
+        \item Sum counts, then recompute rates
+        \item We use today's regions (\code{current}); merged territories (\code{stable}) as robustness check
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Quality checks}
+        \small
+        \begin{itemize}
+          \item Recomputed vs.\ official rate: mean difference \alert{0.026 pp}
+          \item Two bugs caught: area shares miss small city regions (Zagreb, Budapest)
+          \item Found an \alert{error in Eurostat's data}: France 2012 national row only covers the overseas departments (25.1\% instead of 9.8\%)
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{What the Data Shows}
+
+\begin{frame}{Where?}
+  \centering
+  \includegraphics[width=\textwidth]{04_maps_level_and_target.pdf}
+
+  \footnotesize Left: high unemployment in southern Spain and Italy, Greece, eastern Turkey. Right: the latest target; red = worse than the country.
+\end{frame}
+
+\begin{frame}{Is there anything to predict?}
+  \centering
+  \includegraphics[width=0.95\textwidth]{04_signal.pdf}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \footnotesize \textbf{Persistence fails:} last year's relative change tends to \alert{reverse} (median autocorrelation $-0.20$), consistent with sampling noise in small LFS regions.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \footnotesize \textbf{Mean reversion:} regions above their national rate tend to improve relatively ($\rho = -0.25$). This becomes our benchmark.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A trap: volatile countries dominate a pooled ranking}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\textwidth]{04_map_top10_frequency.pdf}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Share of years a region is in the top 10\%: Greece 23\%, Turkey 21\%, Spain 18\% vs.\ Austria 1\%, Denmark 0\%
+        \item Country volatility predicts this share almost perfectly ($\rho = 0.97$)
+        \item A model could look good by learning \emph{which countries are volatile}
+      \end{itemize}
+      \begin{block}{Consequence}
+        \small Main metric: \alert{rank correlation within each country}. We also test a target scaled by country volatility.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Empirical Setup}
+
+\begin{frame}{Models and validation}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Models}
+      \begin{itemize}\footnotesize
+        \item No change; persistence
+        \item \alert{Mean reversion}: OLS on the gap to the national rate
+        \item OLS and elastic net, all features
+        \item Random forest; gradient boosting
+        \item Each on the raw and on a \alert{scaled} target ($y$ / robust country scale, fitted on training data only)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Validation}
+      \begin{itemize}\footnotesize
+        \item \alert{Expanding window}: test years 2013--2024, training only on targets known at the time
+        \item Hyperparameters tuned once on 2008--2012
+        \item \alert{Leave one country out}: does it transfer to an unseen country?
+      \end{itemize}
+      \textbf{Metrics}
+      \begin{itemize}\footnotesize
+        \item Main: within-country Spearman $\rho$
+        \item Also: hit rate of top 20\% within country, top 10\% pooled, RMSE
+        \item Paired difference vs.\ benchmark per year, bootstrap CI
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================
+\section{Results}
+
+\begin{frame}{Results: ranking regions within their country}
+  \centering
+  \includegraphics[width=0.82\textwidth]{05_models_within_spearman.pdf}
+
+  \footnotesize Expanding window, test years 2013--2024, 3{,}525 region-years. Linear models with all features do \emph{not} beat the one-variable benchmark.
+\end{frame}
+
+\begin{frame}{Is the improvement real?}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{05_models_per_year.pdf}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        vs.\ mean reversion & diff. & years better \\
+        \midrule
+        Random forest & \textbf{+0.037} & \textbf{9/12} \\
+        \quad 95\% CI & \multicolumn{2}{l}{[0.012, 0.061]} \\
+        Gradient boosting & +0.028 & 8/12 \\
+        \quad 95\% CI & \multicolumn{2}{l}{[$-$0.001, 0.060]} \\
+        Elastic net & $-$0.005 & 6/12 \\
+        OLS, all features & $-$0.032 & 4/12 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.5em}
+      \textbf{Hit rate (top 20\% within country):} random forest \alert{36\%}, benchmark 34\%, chance 20\%
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Two more findings}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Scaled target does not help}
+        \small
+        Random forest: 0.334 (raw) vs.\ 0.322 (scaled); same pattern for all models.\\[0.3em]
+        The volatile-country problem is a problem of the \alert{metric}, solved by ranking within countries, not of the training target.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Transfers to unseen countries}
+        \small
+        Leave one country out:\\
+        benchmark 0.248, random forest 0.295, boosting 0.300.\\[0.3em]
+        The advantage of ML is \alert{larger} for a country the model has never seen.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \small Errors in pp barely improve (RMSE 0.98 $\to$ 0.94): predicting \emph{who} deteriorates most works much better than predicting \emph{by how much}.
+\end{frame}
+
+% =====================================================
+\section{What Drives the Predictions?}
+
+\begin{frame}{What drives the predictions (SHAP)}
+  \centering
+  \includegraphics[width=\textwidth]{06_shap_importance.pdf}
+
+  \footnotesize Unemployment history dominates: level vs.\ country 31\%, recent changes 22\%, neighbours 16\%, labour market structure 16\%. Sector structure (9\%) and GDP (2\%) add little. SHAP explains the model, not causal effects.
+\end{frame}
+
+\begin{frame}{Non-linear effects}
+  \centering
+  \includegraphics[height=0.7\textheight]{06_shap_dependence.pdf}
+
+  \footnotesize Flat stretches and thresholds instead of straight lines: this is what the random forest captures and the linear models miss.
+\end{frame}
+
+\begin{frame}{Robustness}
+  \centering
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Check & Mean reversion & Random forest & Difference [95\% CI] \\
+    \midrule
+    Main result & 0.297 & 0.334 & +0.037 [0.011, 0.062] \\
+    Without COVID target years & 0.300 & 0.334 & +0.034 [0.009, 0.057] \\
+    EU-27 + EFTA only & 0.288 & 0.328 & +0.040 [0.010, 0.071] \\
+    Without break / low-reliability years & 0.305 & 0.329 & +0.024 [0.004, 0.045] \\
+    Two-year horizon & 0.387 & 0.405 & +0.018 [0.001, 0.041] \\
+    Stable (merged) regions & 0.302 & 0.347 & +0.046 [0.024, 0.067] \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  The improvement holds in every variant, and stays \alert{modest}.
+\end{frame}
+
+% =====================================================
+\section{Policy}
+
+\begin{frame}{Risk ranking for 2026}
+  \centering
+  \includegraphics[width=0.92\textwidth]{06_ranking_2026_map.pdf}
+
+  \footnotesize 68 regions flagged (top 20\% within their country), e.g.\ Crete, Lombardy, Madrid, Bucure\c{s}ti-Ilfov, Alsace. Full list: \code{reports/06\_ranking\_2026.csv}.
+\end{frame}
+
+\begin{frame}{What a flag means, and what it does not}
+  \begin{block}{87\% of flagged regions currently have unemployment \emph{below} their national rate}
+    The model mainly expects regions doing unusually well to \alert{converge back} towards their country.
+  \end{block}
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Useful for}
+      \begin{itemize}\small
+        \item Early warning: where is the next relative deterioration likely?
+        \item Screening: which regions to monitor more closely
+        \item Combining with the current level for targeting
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Not suitable for}
+      \begin{itemize}\small
+        \item Forecasting individual regions precisely (hit rate 36\%)
+        \item Predicting national shocks (removed by design)
+        \item Causal claims about what reduces unemployment
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item \textbf{Noisy target:} small LFS samples per region; 19\% of target years have a series break
+    \item \textbf{Latest data vintage only:} Eurostat revises data; true real-time forecasts would differ
+    \item \textbf{12 test years:} small sample for comparing models, hence confidence intervals
+    \item \textbf{Leave-one-country-out} uses other countries' later years
+    \item \textbf{Coverage gaps:} no sector data for Switzerland, Turkey, UK; Norway and Portugal changed boundaries recently
+    \item \textbf{Predictive, not causal:} SHAP shows what the model uses, not why regions deteriorate
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusions}
+  \begin{enumerate}
+    \item Relative to their country, regional unemployment changes are \alert{partly predictable}, mostly through \alert{mean reversion}
+    \item A \alert{random forest} improves on the simple rule modestly but consistently, and transfers to unseen countries
+    \item Rich structural data (sectors, GDP) add little beyond the unemployment history
+    \item Evaluate \alert{within countries}: pooled rankings reward learning which countries are volatile
+    \item For policy: a screening tool that doubles the hit rate of chance, to be read together with current levels
+  \end{enumerate}
+\end{frame}
+
+% =====================================================
+\appendix
+
+\begin{frame}{Backup: all models (expanding window)}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Model & Target & Within $\rho$ & Pooled $\rho$ & RMSE & MAE & Top 10\% pooled & Top 20\% within \\
+    \midrule
+    Persistence & raw & $-$0.130 & $-$0.111 & 1.438 & 0.932 & 0.174 & 0.188 \\
+    Mean reversion & raw & 0.297 & 0.287 & 0.951 & 0.601 & 0.248 & 0.342 \\
+    OLS, all features & raw & 0.265 & 0.253 & 0.943 & 0.601 & 0.243 & 0.331 \\
+    OLS, all features & scaled & 0.268 & 0.245 & 0.946 & 0.604 & 0.263 & 0.322 \\
+    Elastic net & raw & 0.293 & 0.278 & 0.939 & 0.597 & 0.274 & 0.344 \\
+    Elastic net & scaled & 0.277 & 0.254 & 0.944 & 0.602 & 0.271 & 0.333 \\
+    Random forest & raw & \textbf{0.334} & \textbf{0.317} & 0.941 & \textbf{0.591} & 0.278 & 0.361 \\
+    Random forest & scaled & 0.322 & 0.306 & 0.944 & 0.592 & 0.277 & 0.363 \\
+    Gradient boosting & raw & 0.325 & 0.303 & 0.944 & 0.595 & 0.279 & 0.374 \\
+    Gradient boosting & scaled & 0.317 & 0.297 & 0.950 & 0.597 & \textbf{0.285} & \textbf{0.378} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \footnotesize No change (always 0): RMSE 0.978, MAE 0.624. Chance: 0.10 (top 10\%), 0.20 (top 20\%).
+\end{frame}
+
+\begin{frame}{Backup: design details}
+  \small
+  \begin{itemize}
+    \item \textbf{Final model:} random forest, 200 trees, no depth limit, min.\ 30 samples per leaf, 66\% of features per split (tuned on 2008--2012)
+    \item \textbf{Scaled target:} $y / s_c$, $s_c$ = MAD-based country scale, shrunk to the pooled scale, fitted on training rows only
+    \item \textbf{Training target} winsorised at the 1st/99th percentile inside each fold
+    \item \textbf{Within-country metric:} country-years with $\geq$ 5 regions, weighted by number of regions
+    \item \textbf{Harmonisation:} codes linked if territories overlap $\geq$ 10\% of the smaller one; every member territory must be covered $\geq$ 90\%
+    \item \textbf{Neighbours:} regions within 1 km (full-resolution GISCO boundaries)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \small
+  \begin{itemize}
+    \item Blanchard, O.\ J.\ \& Katz, L.\ F.\ (1992). Regional evolutions. \emph{Brookings Papers on Economic Activity}, 1992(1), 1--75.
+    \item Kleinberg, J., Ludwig, J., Mullainathan, S.\ \& Obermeyer, Z.\ (2015). Prediction policy problems. \emph{American Economic Review}, 105(5), 491--495.
+    \item Lundberg, S.\ M.\ \& Lee, S.-I.\ (2017). A unified approach to interpreting model predictions. \emph{Advances in Neural Information Processing Systems}, 30.
+    \item Mullainathan, S.\ \& Spiess, J.\ (2017). Machine learning: An applied econometric approach. \emph{Journal of Economic Perspectives}, 31(2), 87--106.
+    \item Overman, H.\ G.\ \& Puga, D.\ (2002). Unemployment clusters across Europe's regions and countries. \emph{Economic Policy}, 17(34), 115--148.
+    \item Eurostat: regional labour market statistics, regional accounts, population (\url{https://ec.europa.eu/eurostat}); GISCO NUTS boundaries.
+  \end{itemize}
+\end{frame}
+
+\end{document}
