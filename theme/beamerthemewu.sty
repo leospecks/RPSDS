@@ -1,94 +1,65 @@
 % Beamer theme for the RPSDS presentations (proposal and final).
 %
 % Adapted from the HRBUST Beamer theme by FENG Cong, itself derived from the
-% SINTEF presentation template by Federico Zenith (GPL v3 / CC BY 4.0), see
-% "example template/". Changes: WU logo on the title slide, no background picture, English-only,
-% no listings/ctex, no section divider slides, everything left aligned.
+% SINTEF presentation template by Federico Zenith (GPL v3 / CC BY 4.0).
+% Serif Latin Modern, blue titles with the section above, rounded grey blocks,
+% everything left aligned, WU logo on the title slide only.
 %
 % Usage (from proposal/ or final/):
 %   \makeatletter\def\input@path{{../theme/}}\makeatother
 %   \documentclass[11pt,fleqn]{beamer}
 %   \usetheme{wu}
 %   \graphicspath{{../theme/}}
+%   ...
+%   \maketitle
+%   \tocslide
 
 \ProvidesPackage{beamerthemewu}[2026/12/06]
 
 \RequirePackage{etoolbox}
-\RequirePackage{tikz}
-\RequirePackage{graphicx,sintefcolor}
+\RequirePackage{graphicx}
 
 % 16:9, 16cm x 9cm
 \RequirePackage{geometry}
 \geometry{paperwidth=16cm,paperheight=9cm}
 
-% ---------- fonts (serif Latin Modern, as in the template) ----------
+% ---------- fonts ----------
 \usefonttheme{serif}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
-\RequirePackage{amsfonts,amsmath,amssymb,bm}
-\RequirePackage{url}
+\RequirePackage{amssymb}
 
 % Displayed equations flush left (the decks pass the fleqn class option)
 \ifdefined\@mathmargin\setlength{\@mathmargin}{0pt}\fi
 
-% Colours used by the decks' own figures and tables
-\colorlet{eublue}{sintefblue}
-\colorlet{accent}{sintefred}
-\colorlet{softgrey}{morelightgray}
-
-% No navigation symbols
-\setbeamertemplate{navigation symbols}{}
-
-% ---------- footline (empty by default, as in the template) ----------
-\newcommand{\@WUmotto}{}
-\newcommand{\setmotto}{\renewcommand{\@WUmotto}}
-\newcommand{\@footlinepayoff}{\@WUmotto}
-\setbeamertemplate{footline}{%
-  \begin{beamercolorbox}[wd=\textwidth,ht=5mm,dp=3mm,rightskip=1cm]{footline}
-  \usebeamerfont{footline}\hfill\@footlinepayoff
-  \end{beamercolorbox}
-}
-\setbeamercolor{footline}{bg=}
-
-% ---------- logo ----------
-% (\includegraphics, so the files are found through \graphicspath)
-\newcommand{\@WUlogo}{wulogo}
-\newcommand{\@uselogo}[1]{\includegraphics[width=0.12\paperwidth]{#1}}
-
 % ---------- colours ----------
-% \themecolor{blue} gives the blue slides (section overview, Q&A)
-\newcommand{\themecolor}[1]{
-  \ifstrequal{#1}{blue}{%
-    \setbeamercolor{normal text}{fg=white,bg=sintefblue}
-    \setbeamercolor{structure}{fg=white}
-    \renewcommand{\@WUlogo}{wulogo-white}
-    \setbeamercolor{block title}{fg=sintefblue,bg=sintefgrey}
-    \setbeamercolor{block body}{fg=sintefblue,bg=sintefgrey}
-  }{%
-    \setbeamercolor{normal text}{fg=darkgray,bg=white}
-    \setbeamercolor{structure}{fg=sintefblue}
-    \renewcommand{\@WUlogo}{wulogo}
-    \setbeamercolor{block title}{fg=sintefblue,bg=morelightgray}
-    \setbeamercolor{block body}{fg=darkgray,bg=morelightgray}
-  }
-}
-\themecolor{white}
+\definecolor{themeblue}{RGB}{0,109,193}
+\definecolor{themered}{RGB}{190,60,55}
+\definecolor{themegrey}{rgb}{0.9,0.9,0.9}
 
-\setbeamercolor{title}{fg=sintefblue}
-\setbeamercolor{alerted text}{fg=sintefred}
+\setbeamercolor{normal text}{fg=darkgray,bg=white}
+\setbeamercolor{structure}{fg=themeblue}
+\setbeamercolor{title}{fg=themeblue}
+\setbeamercolor{alerted text}{fg=themered}
 \setbeamercolor{author}{fg=black}
 \setbeamercolor{date}{fg=black}
+\setbeamercolor{block title}{fg=themeblue,bg=themegrey}
+\setbeamercolor{block body}{fg=darkgray,bg=themegrey}
 
-\setbeamerfont{author}{size=\footnotesize}% same size as the subtitle
-\setbeamerfont{date}{size=\footnotesize}
+% ---------- fonts per element ----------
 \setbeamerfont{title}{series=\bfseries,size=\LARGE}
 \setbeamerfont{subtitle}{series=\mdseries,size=\footnotesize}
+\setbeamerfont{author}{size=\footnotesize}% same size as the subtitle
+\setbeamerfont{date}{size=\footnotesize}
 \setbeamerfont{frametitle}{series=\bfseries}
 \setbeamerfont{framesubtitle}{series=\mdseries}
-\setbeamerfont{footline}{size=\scriptsize}
 \setbeamerfont{block title}{series={\raggedright\bfseries},size=\normalsize}
 \setbeamerfont{block body}{size=\normalsize}
 
+% ---------- general look ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
 \setbeamertemplate{blocks}[rounded]
 
 \setbeamertemplate{itemize item}{\textbullet}
@@ -101,14 +72,10 @@
 \AtBeginEnvironment{enumerate}{%   "1." is wider than a bullet
   \ifnum\@enumdepth=0 \setlength\leftmargini{1.3em}\fi}
 
-% ---------- headline: empty (the logo is only on the title slide) ----------
-\setbeamertemplate{headline}{}
-
-% ---------- frame title and subtitle ----------
+% ---------- frame title: section line above the slide title ----------
 \setbeamertemplate{frametitle}{%
   \vspace*{1.5ex}
   \begin{beamercolorbox}[leftskip=0pt]{frametitle}%
-    % section ("chapter") line above the slide title
     \ifx\insertframesubtitle\@empty\else
       {\usebeamerfont{framesubtitle}\insertframesubtitle}\\
     \fi
@@ -116,12 +83,12 @@
   \end{beamercolorbox}
 }
 
-% Subtitle of every frame: "<section number> <section name>"
+% The subtitle of every frame is "<section number> <section name>"
 \pretocmd\beamer@checkframetitle{%
   \ifnum\value{section}>0 \framesubtitle{\thesection\,\, \secname}\fi}{}{}
 \setbeamertemplate{frametitle continuation}{}
 
-% ---------- title page ----------
+% ---------- title slide: large WU logo top right ----------
 \setbeamertemplate{title page}{
   \vskip0pt plus 1filll
   \hspace{-10pt}% cancel the box padding so the text sits on the left margin
@@ -136,10 +103,8 @@
   \end{beamercolorbox}
 }
 
-% Title slide: no background picture, large WU logo top right
 \renewcommand{\maketitle}{
 \begingroup
-  \setbeamertemplate{footline}{}
   \setbeamertemplate{headline}{%
     \vspace{6mm}%
     \hbox to \paperwidth{\hfill\includegraphics[width=0.24\paperwidth]{wulogo}\hspace{\beamer@rightmargin}}}
@@ -149,38 +114,13 @@
 \endgroup
 }
 
-% ---------- table of contents, section overview slides ----------
-\setbeamertemplate{section in toc}{$\blacktriangleright$~\inserttocsection}
-\setbeamertemplate{subsection in toc}{}
-
-% (no section divider slides; one table of contents slide via \tocslide)
-\newcommand{\strtoc}{Table of Contents}
+% ---------- table of contents slide: numbered, black ----------
 \newcommand{\tocslide}{%
   \begingroup
-  \setbeamercolor{section in toc}{fg=black}% entries in black
-  \setbeamertemplate{section in toc}{\inserttocsectionnumber.~\inserttocsection}% numbered list
-  \begin{frame}{\strtoc}
+  \setbeamercolor{section in toc}{fg=black}
+  \setbeamertemplate{section in toc}{\inserttocsectionnumber.~\inserttocsection}
+  \setbeamertemplate{subsection in toc}{}
+  \begin{frame}{Table of Contents}
     \tableofcontents
   \end{frame}
   \endgroup}
-
-% ---------- closing slide ----------
-\newcommand{\backmatter}{
-\begingroup
-  \setbeamertemplate{footline}{}
-  \themecolor{blue}
-  \begin{frame}[c]{}{}
-    \begin{minipage}{\textwidth}
-      \usebeamercolor[fg]{normal text}
-      \raggedright
-      \Huge $\mathcal{Q}\,\&\,\mathcal{A}$\par\vspace{0.6em}
-      \Large\textsl{Thank you for listening!\\ Your feedback will be highly appreciated!}
-    \end{minipage}
-  \end{frame}
-\endgroup
-}
-
-% ---------- helpers from the template ----------
-\newcommand{\hrefcol}[2]{\textcolor{airforceblue}{\href{#1}{#2}}}
-\newcommand{\ctextbf}[1]{\textbf{\textcolor{sintefblue}{#1}}}
-\newcommand{\cemph}[1]{\emph{\textcolor{sintefblue}{#1}}}

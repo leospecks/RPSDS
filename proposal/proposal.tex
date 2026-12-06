@@ -1,4 +1,4 @@
-% Shared theme (theme/beamerthemewu.sty), adapted from "example template/"
+% Shared theme: theme/beamerthemewu.sty
 \makeatletter\def\input@path{{../theme/}}\makeatother
 \documentclass[11pt,fleqn]{beamer}
 \usetheme{wu}
@@ -117,9 +117,9 @@
 \begin{frame}{Pipeline}
   \begin{tikzpicture}[
       node distance=0.35cm,
-      box/.style={rectangle, rounded corners=3pt, draw=eublue, fill=eublue!8,
+      box/.style={rectangle, rounded corners=3pt, draw=themeblue, fill=themeblue!8,
                   thick, align=center, minimum height=1.0cm, text width=2.15cm, font=\footnotesize},
-      arr/.style={-{Stealth[length=2.5mm]}, thick, accent}]
+      arr/.style={-{Stealth[length=2.5mm]}, thick, themered}]
     \node[box] (a) {\textbf{Collect}\\Eurostat / OECD API};
     \node[box, right=of a] (b) {\textbf{Harmonise}\\NUTS versions, breaks, missing};
     \node[box, right=of b] (c) {\textbf{Features}\\lags at $t$ (respecting release delays)};
@@ -182,10 +182,10 @@
       \textbf{1. Over time (expanding window)}\\[0.3em]
       \begin{tikzpicture}[scale=0.42, every node/.style={font=\scriptsize}]
         \foreach \row/\tr in {0/6,1/7,2/8,3/9} {
-          \fill[eublue!60] (0,-\row) rectangle (\tr,-\row+0.7);
-          \fill[accent]    (\tr,-\row) rectangle (\tr+1,-\row+0.7);
+          \fill[themeblue!60] (0,-\row) rectangle (\tr,-\row+0.7);
+          \fill[themered]    (\tr,-\row) rectangle (\tr+1,-\row+0.7);
         }
-        \node[anchor=west] at (0,-4.1) {\textcolor{eublue}{$\blacksquare$} train \quad \textcolor{accent}{$\blacksquare$} test year};
+        \node[anchor=west] at (0,-4.1) {\textcolor{themeblue}{$\blacksquare$} train \quad \textcolor{themered}{$\blacksquare$} test year};
         \draw[-{Stealth}] (0,1.1) -- (10.5,1.1) node[right] {time};
       \end{tikzpicture}\\[0.3em]
       \small Never train on the future: mimics real use
@@ -194,10 +194,10 @@
       \textbf{2. Across space (leave-one-country-out)}\\[0.3em]
       \begin{tikzpicture}[scale=0.55, every node/.style={font=\scriptsize}]
         \foreach \i/\c in {0/AT,1/DE,2/ES,3/FR,4/IT,5/PL,6/SE} {
-          \fill[eublue!60] (\i*1.3,0) rectangle (\i*1.3+1.1,0.7);
+          \fill[themeblue!60] (\i*1.3,0) rectangle (\i*1.3+1.1,0.7);
           \node[white] at (\i*1.3+0.55,0.35) {\c};
         }
-        \fill[accent] (2*1.3,0) rectangle (2*1.3+1.1,0.7);
+        \fill[themered] (2*1.3,0) rectangle (2*1.3+1.1,0.7);
         \node[white] at (2*1.3+0.55,0.35) {ES};
         \node[anchor=west] at (0,-0.6) {hold out all regions of one country};
       \end{tikzpicture}\\[0.3em]

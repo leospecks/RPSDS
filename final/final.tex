@@ -1,4 +1,4 @@
-% Shared theme (theme/beamerthemewu.sty), adapted from "example template/"
+% Shared theme: theme/beamerthemewu.sty
 \makeatletter\def\input@path{{../theme/}}\makeatother
 \documentclass[11pt,fleqn]{beamer}
 \usetheme{wu}
@@ -84,9 +84,9 @@
 \begin{frame}{Data pipeline}
   \begin{tikzpicture}[
       node distance=0.22cm,
-      box/.style={rectangle, rounded corners=3pt, draw=eublue, fill=eublue!8, thick, align=center,
+      box/.style={rectangle, rounded corners=3pt, draw=themeblue, fill=themeblue!8, thick, align=center,
                   minimum height=1.25cm, text width=1.72cm, font=\scriptsize},
-      arr/.style={-{Stealth[length=2.5mm]}, thick, accent}]
+      arr/.style={-{Stealth[length=2.5mm]}, thick, themered}]
     \node[box] (a) {\textbf{1. Collect}\\9 Eurostat datasets\\via API};
     \node[box, right=of a] (b) {\textbf{2. Regions}\\7 NUTS versions\\$\to$ 331 regions};
     \node[box, right=of b] (c) {\textbf{3. Features}\\41 features,\\publication lags};

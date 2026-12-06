@@ -9,6 +9,7 @@ We test whether regional labour market and economic indicators can predict which
 - `proposal/`: proposal presentation (LaTeX Beamer source and compiled PDF)
 - `dashboard/`: interactive map dashboard (predicted vs. actual values per year, model and target)
 - `final/`: final presentation (LaTeX Beamer source and compiled PDF; uses the figures in `reports/figures/`)
+- `theme/`: shared Beamer theme and WU logo used by both presentations
 - `pipeline/`: Python code for the data pipeline, one subfolder per step:
 
 ```
@@ -157,4 +158,4 @@ cd proposal && latexmk -pdf proposal.tex
 cd final && latexmk -pdf final.tex
 ```
 
-The final presentation includes the figures from `reports/figures/` directly, so re-running the pipeline updates them; the numbers in the slide text and tables are typed in and must be updated by hand if results change.
+Both decks load the shared theme from `theme/` (`beamerthemewu.sty`), so the slide style is changed in one place. The final presentation includes the figures from `reports/figures/` directly, so re-running the pipeline updates them; the numbers in the slide text and tables are typed in and must be updated by hand if results change.
