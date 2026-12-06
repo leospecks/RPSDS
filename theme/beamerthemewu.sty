@@ -59,8 +59,16 @@
 % ---------- general look ----------
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{headline}{}
-\setbeamertemplate{footline}{}
 \setbeamertemplate{blocks}[rounded]
+
+% Slide number bottom right, on the right text margin (not on the title slide)
+\setbeamercolor{page number in head/foot}{fg=gray}
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill
+    \usebeamerfont{page number in head/foot}\usebeamercolor[fg]{page number in head/foot}%
+    \insertframenumber\hspace{\beamer@rightmargin}}%
+  \vspace{3mm}}
 
 \setbeamertemplate{itemize item}{\textbullet}
 \setbeamertemplate{itemize subitem}{\textemdash}
@@ -105,6 +113,7 @@
 
 \renewcommand{\maketitle}{
 \begingroup
+  \setbeamertemplate{footline}{}
   \setbeamertemplate{headline}{%
     \vspace{6mm}%
     \hbox to \paperwidth{\hfill\includegraphics[width=0.24\paperwidth]{wulogo}\hspace{\beamer@rightmargin}}}
