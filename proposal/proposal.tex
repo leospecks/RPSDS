@@ -1,23 +1,14 @@
-\documentclass[aspectratio=169,11pt]{beamer}
-
-\usetheme[progressbar=frametitle,numbering=fraction,sectionpage=none]{metropolis}
+% Shared theme (theme/beamerthemewu.sty), adapted from "example template/"
+\makeatletter\def\input@path{{../theme/}}\makeatother
+\documentclass[11pt,fleqn]{beamer}
+\usetheme{wu}
+\graphicspath{{../theme/}}
 \usepackage{booktabs}
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
-
-% ---------- colours ----------
-\definecolor{eublue}{HTML}{1F3A68}
-\definecolor{accent}{HTML}{D9822B}
-\definecolor{softgrey}{HTML}{EEF1F5}
-\setbeamercolor{title}{fg=eublue}
-\setbeamercolor{frametitle}{bg=eublue}
-\setbeamercolor{progress bar}{fg=accent}
-\setbeamercolor{alerted text}{fg=accent}
-\setbeamercolor{block title}{bg=eublue!15,fg=eublue}
-\setbeamercolor{block body}{bg=softgrey}
 
 \newcommand{\code}[1]{\texttt{\small #1}}
 
@@ -30,18 +21,13 @@
 \begin{document}
 
 \maketitle
-
-% =====================================================
-\begin{frame}{Outline}
-  \setbeamertemplate{section in toc}[sections numbered]
-  \tableofcontents
-\end{frame}
+\tocslide
 
 % =====================================================
 \section{Motivation \& Research Question}
 
 \begin{frame}{Motivation}
-  \begin{columns}[T]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.55\textwidth}
       \begin{itemize}
         \item Unemployment in Europe differs \alert{much more across regions than across countries}: neighbouring regions in the same country can differ by 10+ percentage points
@@ -77,7 +63,7 @@
 \begin{frame}{Data sources}
   \scriptsize
   \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}L{3.4cm}L{4.2cm}L{6.4cm}@{}}
+  \begin{tabular}{@{}L{3.2cm}L{4.0cm}L{5.9cm}@{}}
     \toprule
     \textbf{Variable group} & \textbf{Source} & \textbf{Content} \\
     \midrule
@@ -115,7 +101,6 @@
   \]
   \textbf{Problem:} dominated by \alert{common shocks} (2009, 2020), which no regional indicator can foresee.
 
-  \vspace{0.5em}
   \begin{block}{Our main target: deterioration \emph{relative to the country}}
     \[
       y_{r,t+1} = \Delta u_{r,t+1} - \Delta u_{c(r),t+1}
@@ -130,7 +115,6 @@
 \section{Empirical Setup}
 
 \begin{frame}{Pipeline}
-  \centering
   \begin{tikzpicture}[
       node distance=0.35cm,
       box/.style={rectangle, rounded corners=3pt, draw=eublue, fill=eublue!8,
@@ -148,7 +132,7 @@
   \end{tikzpicture}
 
   \vspace{0.4em}
-  \begin{columns}[T]
+  \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
       \textbf{Predictors (known at time $t$)}
       \begin{itemize}\footnotesize\setlength{\itemsep}{0pt}
@@ -172,7 +156,8 @@
 \end{frame}
 
 \begin{frame}{Models: from simple to flexible}
-  \begin{tabular}{@{}lll@{}}
+  \small
+  \begin{tabular}{@{}lL{6.0cm}L{6.2cm}@{}}
     \toprule
     & \textbf{Model} & \textbf{Role} \\
     \midrule
@@ -192,8 +177,8 @@
 \end{frame}
 
 \begin{frame}{Validation design: two out-of-sample tests}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
       \textbf{1. Over time (expanding window)}\\[0.3em]
       \begin{tikzpicture}[scale=0.42, every node/.style={font=\scriptsize}]
         \foreach \row/\tr in {0/6,1/7,2/8,3/9} {
@@ -203,9 +188,9 @@
         \node[anchor=west] at (0,-4.1) {\textcolor{eublue}{$\blacksquare$} train \quad \textcolor{accent}{$\blacksquare$} test year};
         \draw[-{Stealth}] (0,1.1) -- (10.5,1.1) node[right] {time};
       \end{tikzpicture}\\[0.3em]
-      \small Never train on the future, which mimics real use
+      \small Never train on the future: mimics real use
     \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.48\textwidth}
       \textbf{2. Across space (leave-one-country-out)}\\[0.3em]
       \begin{tikzpicture}[scale=0.55, every node/.style={font=\scriptsize}]
         \foreach \i/\c in {0/AT,1/DE,2/ES,3/FR,4/IT,5/PL,6/SE} {
@@ -220,9 +205,9 @@
     \end{column}
   \end{columns}
 
-  \vspace{0.3em}
+  \vspace{0.5em}
   \textbf{Metrics}
-  \begin{itemize}\footnotesize
+  \begin{itemize}\footnotesize\setlength{\itemsep}{0pt}
     \item Regression: RMSE, MAE, relative to the benchmarks
     \item Ranking (policy-relevant): \alert{Spearman rank correlation}, \alert{precision@top-10\%}: ``of the regions we flagged, how many really deteriorated most?''
   \end{itemize}
@@ -232,8 +217,8 @@
 \section{Policy Relevance}
 
 \begin{frame}{Why does this matter for policy?}
-  \begin{columns}[T]
-    \begin{column}{0.5\textwidth}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
       \begin{block}{Targeting}
         Early warning lets retraining programmes, ESF+ and Just Transition Fund resources reach regions \alert{before} unemployment becomes entrenched
       \end{block}
@@ -241,7 +226,7 @@
         Regional statistics arrive with long delays, so a model built on available indicators can \alert{fill the information gap}
       \end{block}
     \end{column}
-    \begin{column}{0.5\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{block}{Diagnosis}
         Variable importance shows \alert{which structural features} (e.g.\ manufacturing dependence, low-skill share) signal vulnerability
       \end{block}
@@ -260,7 +245,7 @@
 \begin{frame}{Challenges and how we plan to handle them}
   \scriptsize
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{@{}L{4.6cm}L{9.4cm}@{}}
+  \begin{tabular}{@{}L{4.4cm}L{9.1cm}@{}}
     \toprule
     \textbf{Challenge} & \textbf{Mitigation} \\
     \midrule
@@ -287,6 +272,7 @@
 
 \begin{frame}{Expected results \& contribution}
   \textbf{Hypotheses}
+  \setlength\leftmargini{1.9em}% room for the "H1" labels, starting on the margin
   \begin{itemize}
     \item[H1] Gradient boosting beats persistence and panel regression in \alert{ranking} regions, even if RMSE gains are modest
     \item[H2] Sector structure (manufacturing, construction) and the share of low-educated / long-term unemployed are the \alert{most informative} predictors
@@ -295,6 +281,7 @@
 
   \vspace{0.2em}
   \textbf{Contribution}
+  \setlength\leftmargini{1em}
   \begin{itemize}
     \item Moves the regional unemployment literature (Blanchard \& Katz, 1992; Overman \& Puga, 2002) from \emph{explaining} to \alert{out-of-sample prediction}
     \item A transparent, reproducible \alert{early-warning ranking} of EU regions
@@ -303,34 +290,8 @@
 \end{frame}
 
 % =====================================================
-\section{Work Plan}
-
-\begin{frame}{Work plan}
-  \centering
-  \begin{tikzpicture}[x=1.05cm, y=0.55cm, every node/.style={font=\footnotesize}]
-    % week axis
-    \foreach \w in {1,...,8} \node at (\w+1.5,0.8) {W\w};
-    \draw[gray!50] (2,0.4) -- (10,0.4);
-    % tasks
-    \foreach \y/\name/\s/\e in {
-        0/Data collection \& API pipeline/2/4,
-        1/Harmonisation \& cleaning/3/5,
-        2/Feature engineering/4/6,
-        3/Benchmarks \& ML models/5/8,
-        4/Evaluation \& interpretation/7/9,
-        5/Write-up \& final presentation/8/10} {
-      \node[anchor=east] at (1.9,-\y) {\name};
-      \fill[eublue!70, rounded corners=2pt] (\s,-\y-0.3) rectangle (\e,-\y+0.3);
-    }
-  \end{tikzpicture}
-
-  \vspace{0.6em}
-  \small
-  \textbf{Tools:} Python (\code{pandas}, \code{eurostat} API package, \code{scikit-learn}, \code{lightgbm}, \code{shap}, \code{geopandas} for maps) $\cdot$ shared GitHub repository
-\end{frame}
-
-% =====================================================
 \appendix
+\section{References}
 \begin{frame}{References}
   \small
   \begin{itemize}
